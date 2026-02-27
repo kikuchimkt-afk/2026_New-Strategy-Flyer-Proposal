@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF一覧 | ECCベストワン藍住・北島中央</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2035;
+            --bg-card-hover: #1f2b45;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(99, 132, 255, 0.3);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #6384ff;
+            --accent-purple: #a78bfa;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --accent-amber: #fbbf24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            right: -10%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(251, 113, 133, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 14, 26, 0.85);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-rose), var(--accent-amber));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(251, 113, 133, 0.25);
+        }
+
+        .logo-icon i {
+            color: white;
+            width: 22px;
+            height: 22px;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .nav-link:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+            background: rgba(99, 132, 255, 0.08);
+        }
+
+        .nav-link i {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Content */
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 32px 60px;
+        }
+
+        .page-title {
+            margin-bottom: 12px;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .pdf-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(251, 113, 133, 0.1);
+            border: 1px solid rgba(251, 113, 133, 0.15);
+            color: var(--accent-rose);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        /* Grid */
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card */
+        .pdf-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(99, 132, 255, 0.05);
+        }
+
+        /* Preview */
+        .card-preview {
+            width: 100%;
+            height: 200px;
+            background: #0d1220;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-preview iframe {
+            width: 200%;
+            height: 200%;
+            transform: scale(0.5);
+            transform-origin: top left;
+            border: none;
+            pointer-events: none;
+        }
+
+        .card-preview-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10, 14, 26, 0.6) 100%);
+            z-index: 2;
+        }
+
+        .card-orientation {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 3;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(8px);
+        }
+
+        .orientation-portrait {
+            background: rgba(45, 212, 191, 0.15);
+            color: var(--accent-teal);
+            border: 1px solid rgba(45, 212, 191, 0.2);
+        }
+
+        .orientation-landscape {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .card-pdf-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 3;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(251, 113, 133, 0.2);
+            color: var(--accent-rose);
+            border: 1px solid rgba(251, 113, 133, 0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 16px 20px 20px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .card-size {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'Inter', monospace;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        /* Links */
+        .card-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .link-btn i {
+            width: 13px;
+            height: 13px;
+        }
+
+        .link-pdf {
+            background: rgba(251, 113, 133, 0.1);
+            color: var(--accent-rose);
+            border: 1px solid rgba(251, 113, 133, 0.15);
+        }
+
+        .link-pdf:hover {
+            background: rgba(251, 113, 133, 0.2);
+            border-color: rgba(251, 113, 133, 0.3);
+        }
+
+        .link-html {
+            background: rgba(45, 212, 191, 0.08);
+            color: var(--accent-teal);
+            border: 1px solid rgba(45, 212, 191, 0.12);
+        }
+
+        .link-html:hover {
+            background: rgba(45, 212, 191, 0.15);
+            border-color: rgba(45, 212, 191, 0.3);
+            color: #5eead4;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(10, 14, 26, 0.9);
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-left {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-left strong {
+            color: var(--text-secondary);
+        }
+
+        .footer-right {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pdf-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .pdf-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .pdf-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .pdf-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .pdf-card:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .pdf-card:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .pdf-card:nth-child(6) {
+            animation-delay: 0.3s;
+        }
+
+        .pdf-card:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+
+        .pdf-card:nth-child(8) {
+            animation-delay: 0.4s;
+        }
+
+        .pdf-card:nth-child(9) {
+            animation-delay: 0.45s;
+        }
+
+        .pdf-card:nth-child(10) {
+            animation-delay: 0.5s;
+        }
+
+        @media (max-width: 768px) {
+            .pdf-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 24px 16px 40px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="file-text"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>PDF ドキュメント一覧</h1>
+                    <p>ECCベストワン藍住・北島中央</p>
+                </div>
+            </div>
+            <a href="index.html" class="nav-link">
+                <i data-lucide="layout-grid"></i>
+                HTMLフライヤー一覧へ
+            </a>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="page-title">
+            <h2>完成PDF資料</h2>
+            <p>印刷・配布用に書き出されたPDFフライヤー・資料の一覧です。プレビューはHTML元ファイルから生成されています。</p>
+        </div>
+        <div class="pdf-count">
+            <i data-lucide="file-text" style="width:14px;height:14px;"></i>
+            10 ドキュメント
+        </div>
+
+        <div class="pdf-grid">
+
+            <!-- 1. 徳島県基礎学力テスト対策 -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/flyer.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-portrait">縦型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">徳島県基礎学力テスト対策・徳島北重点版</div>
+                    <div class="card-desc">基礎学力テスト300点突破戦略フライヤー。徳島北高校を重点対象としたデータ分析型デザイン。</div>
+                    <span class="card-size">2.0 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/徳島県基礎学力テスト対策・徳島北重点版.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/flyer.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. カウンターツール決定版 -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/カウンターツール決定版.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-landscape">横型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">カウンターツール決定版</div>
+                    <div class="card-desc">基礎学力テスト300点の壁の構造的障壁と380点到達への具体的工程表。カウンター配布用パネルスタイル。</div>
+                    <span class="card-size">1.7 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/カウンターツール決定版.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/カウンターツール決定版.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Strategic Roadmap -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/合格ロードマップ.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-portrait">縦型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Strategic Roadmap (Portrait)</div>
+                    <div class="card-desc">合格ロードマップの縦型レイアウト版。志望校合格までの段階的な学習計画を可視化。</div>
+                    <span class="card-size">1.0 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/Strategic Roadmap (Portrait).pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/合格ロードマップ.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 300点ニュースレター -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/flyer_v2_newsletter.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-portrait">縦型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">300点ニュースレター</div>
+                    <div class="card-desc">新聞風ニュースレタースタイルの基礎学力テスト300点対策フライヤー。</div>
+                    <span class="card-size">0.5 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/300点_ニュースレター.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/flyer_v2_newsletter.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 大学進学資金明細 -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/大学進学資金明細.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-landscape">横型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">大学進学資金明細</div>
+                    <div class="card-desc">進路分岐による最終トータルコスト比較。6年間支出明細と大学別生涯賃金分析を含む。</div>
+                    <span class="card-size">1.7 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/大学進学資金明細.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/大学進学資金明細.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 中1の英語の壁問題 -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/flyer_english_shock.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-portrait">縦型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">中1の英語の壁問題</div>
+                    <div class="card-desc">中学1年生が直面する英語学習の壁について訴求するフライヤー資料。</div>
+                    <span class="card-size">1.0 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/中1の英語の壁問題.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/flyer_english_shock.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Comparison Style -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/flyer_v2_comparison.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-portrait">縦型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Comparison Style - Logical Choice</div>
+                    <div class="card-desc">比較スタイルのデザインバリエーション。ロジカルで説得力のあるレイアウト。</div>
+                    <span class="card-size">0.6 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/Comparison Style - Logical Choice.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/flyer_v2_comparison.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Infographic Style -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/flyer_v2_infographic.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-portrait">縦型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Infographic Style - Visual Logic</div>
+                    <div class="card-desc">インフォグラフィックスタイル。ビジュアルロジックで情報を直感的に伝えるデザイン。</div>
+                    <span class="card-size">0.6 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/Infographic Style - Visual Logic.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/flyer_v2_infographic.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Magazine Style -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/flyer_v2_magazine.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-portrait">縦型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Magazine Style - High Impact</div>
+                    <div class="card-desc">マガジンスタイル。ハイインパクトなビジュアルで注目を集めるデザイン。</div>
+                    <span class="card-size">0.6 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/Magazine Style - High Impact.pdf" target="_blank" class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/flyer_v2_magazine.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Modern Pastel Panel -->
+            <div class="pdf-card">
+                <div class="card-preview">
+                    <iframe src="flyers/flyer_pastel_panel.html" loading="lazy" sandbox="allow-same-origin"></iframe>
+                    <div class="card-preview-overlay"></div>
+                    <span class="card-pdf-badge">PDF</span>
+                    <span class="card-orientation orientation-landscape">横型 A4</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Modern Pastel Panel Style v2 (Dense Text)</div>
+                    <div class="card-desc">モダンパステルパネルスタイル。高密度テキストによる情報量重視のデザイン。</div>
+                    <span class="card-size">1.4 MB</span>
+                    <div class="card-links">
+                        <a href="pdfs/Modern Pastel Panel Style v2 (Dense Text).pdf" target="_blank"
+                            class="link-btn link-pdf">
+                            <i data-lucide="file-text"></i> PDFを開く
+                        </a>
+                        <a href="flyers/flyer_pastel_panel.html" target="_blank" class="link-btn link-html">
+                            <i data-lucide="code"></i> HTML元ファイル
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <strong>ECCベストワン藍住・北島中央</strong><br>
+                〒771-1252 徳島県板野郡藍住町矢上字北分82-1 テナント新居No.4
+            </div>
+            <div class="footer-right">
+                TEL: 088-692-5483<br>
+                © ECCベストワン藍住・北島中央
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

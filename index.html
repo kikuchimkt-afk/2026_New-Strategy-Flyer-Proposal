@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フライヤーコレクション | ECCベストワン藍住・北島中央</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2035;
+            --bg-card-hover: #1f2b45;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(99, 132, 255, 0.3);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #6384ff;
+            --accent-purple: #a78bfa;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --accent-amber: #fbbf24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background glow effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(99, 132, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 50%;
+            height: 50%;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 14, 26, 0.85);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: white;
+            letter-spacing: -0.05em;
+            box-shadow: 0 4px 15px rgba(99, 132, 255, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .header-info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-info-item i {
+            width: 14px;
+            height: 14px;
+            color: var(--accent-blue);
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-right: 4px;
+        }
+
+        .filter-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+            background: rgba(99, 132, 255, 0.08);
+        }
+
+        .filter-btn.active {
+            border-color: var(--accent-blue);
+            color: white;
+            background: rgba(99, 132, 255, 0.15);
+            box-shadow: 0 0 12px rgba(99, 132, 255, 0.15);
+        }
+
+        .filter-count {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .filter-count span {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* Grid */
+        .grid-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 1px;
+            background: linear-gradient(135deg, transparent 40%, rgba(99, 132, 255, 0.15) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(99, 132, 255, 0.05);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-preview {
+            width: 100%;
+            height: 200px;
+            background: #0d1220;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-preview iframe {
+            width: 200%;
+            height: 200%;
+            transform: scale(0.5);
+            transform-origin: top left;
+            border: none;
+            pointer-events: none;
+        }
+
+        .card-preview-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10, 14, 26, 0.6) 100%);
+            z-index: 2;
+        }
+
+        .card-orientation {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 3;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(8px);
+        }
+
+        .orientation-portrait {
+            background: rgba(45, 212, 191, 0.15);
+            color: var(--accent-teal);
+            border: 1px solid rgba(45, 212, 191, 0.2);
+        }
+
+        .orientation-landscape {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .card-body {
+            padding: 16px 20px 20px;
+        }
+
+        .card-category {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .cat-kisogaku {
+            background: rgba(99, 132, 255, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(99, 132, 255, 0.15);
+        }
+
+        .cat-cost {
+            background: rgba(251, 113, 133, 0.12);
+            color: var(--accent-rose);
+            border: 1px solid rgba(251, 113, 133, 0.15);
+        }
+
+        .cat-design {
+            background: rgba(167, 139, 250, 0.12);
+            color: var(--accent-purple);
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+
+        .cat-other {
+            background: rgba(45, 212, 191, 0.12);
+            color: var(--accent-teal);
+            border: 1px solid rgba(45, 212, 191, 0.15);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .card-file {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'Inter', monospace;
+            max-width: 70%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .card-action i {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            width: 95vw;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: rgba(17, 24, 39, 0.8);
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-btn {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+            background: rgba(99, 132, 255, 0.08);
+        }
+
+        .modal-btn.close-btn {
+            color: var(--text-muted);
+        }
+
+        .modal-btn.close-btn:hover {
+            color: var(--accent-rose);
+            border-color: rgba(251, 113, 133, 0.3);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(10, 14, 26, 0.9);
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-left {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-left strong {
+            color: var(--text-secondary);
+        }
+
+        .footer-right {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .card:nth-child(6) {
+            animation-delay: 0.3s;
+        }
+
+        .card:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+
+        .card:nth-child(8) {
+            animation-delay: 0.4s;
+        }
+
+        .card:nth-child(9) {
+            animation-delay: 0.45s;
+        }
+
+        .card:nth-child(10) {
+            animation-delay: 0.5s;
+        }
+
+        .card.hidden-card {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-info {
+                display: none;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                padding: 0 16px 40px;
+            }
+
+            .filter-bar {
+                padding: 16px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-area">
+                <div class="logo-icon">B1</div>
+                <div class="logo-text">
+                    <h1>2026 New Strategy Flyer Proposal</h1>
+                    <p>ECCベストワン藍住・北島中央 フライヤーコレクション</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <div class="header-info-item">
+                    <i data-lucide="phone"></i>
+                    <span>088-692-5483</span>
+                </div>
+                <div class="header-info-item">
+                    <i data-lucide="map-pin"></i>
+                    <span>徳島県板野郡藍住町矢上字北分82-1</span>
+                </div>
+                <a href="pdfs.html"
+                    style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;border:1px solid var(--border-subtle);color:var(--text-secondary);font-size:13px;font-weight:600;text-decoration:none;transition:all 0.25s ease;"
+                    onmouseover="this.style.borderColor='var(--border-hover)';this.style.color='var(--text-primary)';this.style.background='rgba(99,132,255,0.08)'"
+                    onmouseout="this.style.borderColor='var(--border-subtle)';this.style.color='var(--text-secondary)';this.style.background='transparent'">
+                    <i data-lucide="file-text" style="width:16px;height:16px;"></i>
+                    PDF一覧
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <span class="filter-label">Category</span>
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="kisogaku">基礎学力テスト対策</button>
+        <button class="filter-btn" data-filter="cost">大学進学資金分析</button>
+        <button class="filter-btn" data-filter="design">デザインバリエーション</button>
+        <button class="filter-btn" data-filter="other">その他のスタイル</button>
+        <div class="filter-count"><span id="visibleCount">0</span> / <span id="totalCount">0</span> items</div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-container" id="cardGrid"></div>
+
+    <!-- Preview Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">フライヤープレビュー</div>
+                <div class="modal-actions">
+                    <button class="modal-btn" id="openNewTab">
+                        <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                        新しいタブで開く
+                    </button>
+                    <button class="modal-btn close-btn" id="closeModal">
+                        <i data-lucide="x" style="width:14px;height:14px;"></i>
+                        閉じる
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <iframe id="previewFrame" src="about:blank"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <strong>ECCベストワン藍住・北島中央</strong><br>
+                〒771-1252 徳島県板野郡藍住町矢上字北分82-1 テナント新居No.4
+            </div>
+            <div class="footer-right">
+                TEL: 088-692-5483<br>
+                © ECCベストワン藍住・北島中央
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Flyer data with categorization
+        const flyers = [
+            // === 基礎学力テスト対策 ===
+            {
+                file: 'flyer.html',
+                title: '基礎学力テスト対策 (メインフライヤー)',
+                desc: '徳島県高校入試300点突破戦略。データビジュアライゼーション付きA4縦型フライヤー。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer - コピー.html',
+                title: '基礎学テスト対策 バリエーションA',
+                desc: 'メインフライヤーのレイアウト調整版。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer - コピー (2).html',
+                title: '基礎学テスト対策 バリエーションB',
+                desc: 'メインフライヤーの別レイアウト版。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer - コピー (3).html',
+                title: '基礎学テスト対策 バリエーションC',
+                desc: 'メインフライヤーの別レイアウト版。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer - コピー (4).html',
+                title: '基礎学テスト対策 バリエーションD',
+                desc: 'メインフライヤーの拡張版。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+            {
+                file: 'カウンターツール決定版.html',
+                title: 'カウンターツール決定版',
+                desc: '基礎学力テスト300点の壁の構造的障壁と380点到達への工程表。パネル型横版。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: '合格ロードマップ.html',
+                title: '合格ロードマップ',
+                desc: '志望校合格までの戦略的ロードマップ。段階別の学習計画を可視化。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_base_recreation.html',
+                title: '基礎学テスト対策 (再構成版)',
+                desc: '基礎学力テスト対策フライヤーの再構成・高密度版。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_base_recreation - コピー.html',
+                title: '基礎学テスト対策 (再構成版B)',
+                desc: '再構成版のレイアウト調整バリエーション。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_base_recreation - コピー (2).html',
+                title: '基礎学テスト対策 (再構成版C)',
+                desc: '再構成版のレイアウト調整バリエーション。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_final_dense.html',
+                title: '最終版 (高密度テキスト)',
+                desc: '情報量を最大化した最終版フライヤー。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_final_dense - コピー.html',
+                title: '最終版 (高密度テキストB)',
+                desc: '高密度テキスト版のバリエーション。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_final_print_ready.html',
+                title: '最終版 (印刷対応)',
+                desc: '印刷用に最適化された最終版フライヤー。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_final_print_ready_v2.html',
+                title: '最終版 (印刷対応v2)',
+                desc: '印刷対応版のバージョン2。マージン等を調整。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_final_ver3.html',
+                title: '最終版 Ver.3',
+                desc: 'パネルスタイル第3版。連続テキスト形式。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_final_ver3 - コピー.html',
+                title: '最終版 Ver.3 (コピー)',
+                desc: 'パネルスタイル第3版のバリエーション。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_dense_panel.html',
+                title: '高密度パネルスタイル',
+                desc: 'パステルカラーのパネル構成による高密度情報フライヤー。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_pastel_panel.html',
+                title: 'パステルパネルスタイル',
+                desc: '柔らかいパステルカラーのパネル構成フライヤー。',
+                category: 'kisogaku',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_roadmap.html',
+                title: '戦略ロードマップ',
+                desc: '合格までのロードマップを可視化したフライヤー。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_roadmap - コピー.html',
+                title: '戦略ロードマップ (コピー)',
+                desc: 'ロードマップフライヤーのバリエーション。',
+                category: 'kisogaku',
+                orientation: 'portrait'
+            },
+
+            // === 大学進学資金分析 ===
+            {
+                file: '大学進学資金明細.html',
+                title: '大学進学資金計画書 (決定版)',
+                desc: '進路分岐による最終トータルコスト比較。6年間の支出明細と年収分析。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis.html',
+                title: '進学資金分析 (最新版)',
+                desc: '大学進学資金の詳細分析。4パターン比較と生涯賃金シミュレーション。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis - コピー.html',
+                title: '資金分析 バリエーションA',
+                desc: 'コスト分析フライヤーの初期バージョン。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis - コピー (2).html',
+                title: '資金分析 バリエーションB',
+                desc: 'レイアウト調整した資金分析版。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis - コピー (3).html',
+                title: '資金分析 バリエーションC',
+                desc: 'テーブルデザイン改善版。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis - コピー (4).html',
+                title: '資金分析 バリエーションD',
+                desc: 'グラフ追加版の資金分析。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis - コピー (5).html',
+                title: '資金分析 バリエーションE',
+                desc: '高密度情報の資金分析フライヤー。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis - コピー (6).html',
+                title: '資金分析 バリエーションF',
+                desc: '追加分析セクション付きの資金分析。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+            {
+                file: 'flyer_cost_analysis - コピー (7).html',
+                title: '資金分析 バリエーションG',
+                desc: '最終調整版。全セクション最適化済み。',
+                category: 'cost',
+                orientation: 'landscape'
+            },
+
+            // === デザインバリエーション ===
+            {
+                file: 'flyer_v2_comparison.html',
+                title: 'Comparison Style',
+                desc: '比較スタイル - ロジカルかつ説得力のあるデザイン。',
+                category: 'design',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_v2_infographic.html',
+                title: 'Infographic Style',
+                desc: 'インフォグラフィックスタイル - ビジュアルロジックで訴求。',
+                category: 'design',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_v2_magazine.html',
+                title: 'Magazine Style',
+                desc: 'マガジンスタイル - ハイインパクトなデザイン。',
+                category: 'design',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_v2_newsletter.html',
+                title: 'Newsletter Style',
+                desc: 'ニュースレタースタイル - 情報量豊富な新聞風デザイン。',
+                category: 'design',
+                orientation: 'portrait'
+            },
+
+            // === その他のスタイル ===
+            {
+                file: 'flyer_academic.html',
+                title: 'アカデミックスタイル',
+                desc: '学術的なトーンの落ち着いたデザイン。',
+                category: 'other',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_bureaucratic.html',
+                title: '公文書スタイル',
+                desc: '官公庁風の堅いフォーマルなデザイン。',
+                category: 'other',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_minimal.html',
+                title: 'ミニマルスタイル',
+                desc: '最小限の要素で構成したシンプルなデザイン。',
+                category: 'other',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_modern.html',
+                title: 'モダンスタイル',
+                desc: 'モダンでスタイリッシュなデザイン。',
+                category: 'other',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_mechanism.html',
+                title: 'メカニズム解説スタイル',
+                desc: '学習メカニズムの解説に特化したデザイン。',
+                category: 'other',
+                orientation: 'portrait'
+            },
+            {
+                file: 'flyer_english_shock.html',
+                title: '中1英語の壁',
+                desc: '中学1年生の英語学習における壁を訴求するフライヤー。',
+                category: 'other',
+                orientation: 'portrait'
+            }
+        ];
+
+        // State
+        let currentFilter = 'all';
+        let currentPreviewUrl = '';
+
+        // Render cards
+        function renderCards() {
+            const grid = document.getElementById('cardGrid');
+            grid.innerHTML = '';
+
+            const categoryLabels = {
+                kisogaku: '基礎学力テスト対策',
+                cost: '大学進学資金分析',
+                design: 'デザインバリエーション',
+                other: 'その他'
+            };
+
+            const categoryClasses = {
+                kisogaku: 'cat-kisogaku',
+                cost: 'cat-cost',
+                design: 'cat-design',
+                other: 'cat-other'
+            };
+
+            let visibleCount = 0;
+
+            flyers.forEach((flyer, i) => {
+                const isVisible = currentFilter === 'all' || flyer.category === currentFilter;
+                if (!isVisible) return;
+
+                visibleCount++;
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${Math.min(visibleCount * 0.05, 0.5)}s`;
+                card.onclick = () => openPreview(flyer);
+
+                card.innerHTML = `
+                    <div class="card-preview">
+                        <iframe src="flyers/${encodeURIComponent(flyer.file)}" loading="lazy" sandbox="allow-same-origin"></iframe>
+                        <div class="card-preview-overlay"></div>
+                        <div class="card-orientation ${flyer.orientation === 'portrait' ? 'orientation-portrait' : 'orientation-landscape'}">
+                            ${flyer.orientation === 'portrait' ? '縦型 A4' : '横型 A4'}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-category ${categoryClasses[flyer.category]}">${categoryLabels[flyer.category]}</span>
+                        <div class="card-title">${flyer.title}</div>
+                        <div class="card-desc">${flyer.desc}</div>
+                        <div class="card-footer">
+                            <span class="card-file">${flyer.file}</span>
+                            <span class="card-action">
+                                プレビュー <i data-lucide="arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            document.getElementById('visibleCount').textContent = visibleCount;
+            document.getElementById('totalCount').textContent = flyers.length;
+
+            // Re-init icons for dynamically added elements
+            lucide.createIcons();
+        }
+
+        // Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderCards();
+            });
+        });
+
+        // Modal
+        function openPreview(flyer) {
+            const url = `flyers/${encodeURIComponent(flyer.file)}`;
+            currentPreviewUrl = url;
+            document.getElementById('modalTitle').textContent = flyer.title;
+            document.getElementById('previewFrame').src = url;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.getElementById('previewFrame').src = 'about:blank';
+            document.body.style.overflow = '';
+        });
+
+        document.getElementById('openNewTab').addEventListener('click', () => {
+            window.open(currentPreviewUrl, '_blank');
+        });
+
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                document.getElementById('closeModal').click();
+            }
+        });
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('closeModal').click();
+            }
+        });
+
+        // Init
+        renderCards();
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
