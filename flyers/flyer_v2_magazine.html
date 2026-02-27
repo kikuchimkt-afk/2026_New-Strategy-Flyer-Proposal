@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Magazine Style - High Impact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Yuji+Syuku&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: none;
+            }
+
+            .sheet {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .font-yuji {
+            font-family: 'Yuji Syuku', serif;
+        }
+
+        .impact-text {
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .stripe-bg {
+            background-image: linear-gradient(135deg, #fce7f3 25%, #ffffff 25%, #ffffff 50%, #fce7f3 50%, #fce7f3 75%, #ffffff 75%, #ffffff 100%);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sheet">
+
+        <!-- Header: Tabloid Impact -->
+        <header class="bg-yellow-400 p-6 pt-10 text-center border-b-8 border-black relative overflow-hidden">
+            <div
+                class="absolute top-2 left-2 bg-red-600 text-white px-4 py-1 font-black transform -rotate-3 text-lg border-2 border-white shadow-md">
+                緊急提言</div>
+            <h1 class="font-yuji font-black text-6xl text-black leading-none mb-2 tracking-tight">
+                <span class="text-red-600 text-7xl inline-block transform scale-110">300点</span>の壁を<br>
+                ぶち破れ。
+            </h1>
+            <div class="bg-black text-white inline-block px-4 py-2 font-bold text-lg transform skew-x-[-10deg]">
+                <span class="inline-block transform skew-x-[10deg]">徳島北・城南・市立・城北 受験生必読</span>
+            </div>
+        </header>
+
+        <!-- Problem: Provocative Question -->
+        <section class="p-8 pb-4 text-center">
+            <h2 class="text-2xl font-black mb-4">その「なんとなくの勉強」で、<br>入試本番を戦えますか？</h2>
+            <p class="font-medium text-sm leading-relaxed max-w-lg mx-auto text-slate-700">
+                基礎学力テスト300点未満は、基礎知識における<strong>「危険信号」</strong>です。<br>
+                このままでは、どれだけ問題を解いても成績は伸びません。<br>
+                必要なのは、精神論ではなく「ロジック」です。
+            </p>
+        </section>
+
+        <!-- Solution: The "Black Ship" (Hybrid) -->
+        <section
+            class="flex-1 bg-black text-white p-8 relative skew-y-[-3deg] transform origin-top my-4 border-y-8 border-yellow-400 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-black skew-y-[3deg] scale-150"></div>
+
+            <div class="relative z-10 transform skew-y-[3deg]">
+                <h3 class="text-center text-3xl font-black text-yellow-300 mb-6 drop-shadow-md">
+                    合格のための<br>
+                    <span class="text-5xl border-b-4 border-yellow-300">最強の二刀流</span>
+                </h3>
+
+                <div class="grid grid-cols-2 gap-8">
+                    <!-- Left -->
+                    <div class="text-center">
+                        <div class="border-4 border-white inline-block p-4 rounded-full mb-2 bg-blue-600">
+                            <i data-lucide="sword" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">プレミアム個別</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-yuji">
+                            数英の「弱点」を一点集中攻撃。<br>専門講師が専属で完全伴走。<br>偏差値を強引に引き上げる。
+                        </p>
+                    </div>
+                    <!-- Right -->
+                    <div class="text-center">
+                        <div class="border-4 border-white inline-block p-4 rounded-full mb-2 bg-red-600">
+                            <i data-lucide="shield" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">戦略グループ</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-yuji">
+                            5教科の「穴」をアプリで塞ぐ。<br>理社・単語を完全制覇。<br>300点の土台を盤石にする。
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-8 bg-white text-black p-4 text-center font-black rounded text-lg shadow-[4px_4px_0px_#facc15]">
+                    この２つで、<span class="text-red-600 text-2xl">380点</span>を狙い撃つ。
+                </div>
+            </div>
+        </section>
+
+        <!-- Specifics: App & CTA -->
+        <section class="h-[25%] p-8 pt-12 text-center stripe-bg">
+            <div class="flex justify-center items-center gap-6 mb-8">
+                <div class="bg-white p-3 shadow-lg rotate-[-2deg] border border-slate-200">
+                    <span class="bg-black text-white text-[10px] px-1 font-bold">秘密兵器 1</span>
+                    <div class="font-black text-sm text-slate-800">基礎学最前線アプリ</div>
+                </div>
+                <div class="bg-white p-3 shadow-lg rotate-[2deg] border border-slate-200">
+                    <span class="bg-black text-white text-[10px] px-1 font-bold">秘密兵器 2</span>
+                    <div class="font-black text-sm text-slate-800">理社完全攻略アプリ</div>
+                </div>
+            </div>
+
+            <div class="border-4 border-black p-4 flex justify-between items-center bg-yellow-50">
+                <div class="text-left">
+                    <p class="font-bold text-sm">まずは「現実」を知ることから。</p>
+                    <h2 class="text-3xl font-black">成績表診断 受付中</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="font-mono font-black text-2xl">088-692-5483</span>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/gZgDyY27NZBwBibh9"
+                        class="w-16 h-16 border-2 border-black">
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

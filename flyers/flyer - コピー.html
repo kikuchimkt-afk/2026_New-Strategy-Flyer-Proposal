@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新中学3年生向け：基礎学力テスト対策＋受験準備フライヤー</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@400;700&display=swap');
+
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #003366;
+            --accent-blue: #e6f2ff;
+            --header-gradient-start: #004e92;
+            --header-gradient-end: #000428;
+            --highlight-red: #d32f2f;
+            --highlight-orange: #f57c00;
+            --premium-gold: #bfa15f;
+            --premium-bg: #fffbf0;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-gray: #f4f4f4;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+            background-color: #eee;
+            color: var(--text-dark);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .a4-container {
+            width: 210mm;
+            height: 297mm;
+            background: white;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Header Section (approx 22%) --- */
+        .header {
+            flex: 0 0 22%;
+            background: linear-gradient(135deg, var(--header-gradient-end), var(--header-gradient-start));
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        .header h2 {
+            font-size: 1.1rem;
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.3rem 1.2rem;
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            font-weight: 900;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-family: "Noto Serif JP", serif;
+            font-size: 1rem;
+            margin-top: 0.8rem;
+            opacity: 0.95;
+            z-index: 1;
+            color: #ffd700;
+        }
+
+        /* --- Main Visual Section (approx 28%) --- */
+        .main-visual {
+            flex: 0 0 28%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: white;
+            padding: 0.5rem 0;
+        }
+
+        .visual-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 85%;
+            max-width: 800px;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .visual-box {
+            flex: 1;
+            text-align: center;
+            padding: 0.8rem;
+            border: 2px solid var(--accent-blue);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            z-index: 2;
+        }
+
+        .visual-box h3 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin: 0.5rem 0 0.2rem 0;
+        }
+
+        .visual-box p {
+            font-size: 0.8rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .visual-icon svg {
+            width: 70px;
+            height: 70px;
+            fill: var(--primary-blue);
+        }
+
+        .plus-sign {
+            font-size: 3rem;
+            color: var(--highlight-red);
+            font-weight: 900;
+            margin: 0 0.8rem;
+            position: relative;
+            z-index: 2;
+            line-height: 1;
+        }
+
+        .catch-copy {
+            position: absolute;
+            bottom: 0;
+            width: 80%;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            background: var(--highlight-orange);
+            border-radius: 20px;
+            padding: 0.3rem 0;
+            z-index: 3;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transform: translateY(50%);
+        }
+
+        /* --- New Premium App Section (approx 18%) --- */
+        .app-section {
+            flex: 0 0 18%;
+            background: linear-gradient(to right, #ffffff, var(--premium-bg), #ffffff);
+            border-top: 1px solid var(--premium-gold);
+            border-bottom: 1px solid var(--premium-gold);
+            padding: 1.5rem 1rem 0.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .app-title {
+            color: #bfa15f;
+            font-family: "Noto Serif JP", serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .app-title::before,
+        .app-title::after {
+            content: "";
+            display: block;
+            width: 30px;
+            height: 1px;
+            background: var(--premium-gold);
+        }
+
+        /* Badge for "NEW" */
+        .new-badge {
+            background: #d32f2f;
+            color: white;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .app-features {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            width: 100%;
+        }
+
+        .app-item {
+            text-align: center;
+            flex: 1;
+            max-width: 170px;
+            background: white;
+            border: 1px solid #e0d0b0;
+            border-radius: 8px;
+            padding: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s;
+        }
+
+        .app-item h5 {
+            margin: 0 0 0.3rem 0;
+            font-size: 0.85rem;
+            color: var(--dark-blue);
+            font-weight: 900;
+        }
+
+        .app-item small {
+            display: block;
+            font-size: 0.7rem;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        /* --- Content Section (approx 20%) --- */
+        .content-section {
+            flex: 1;
+            background-color: var(--bg-gray);
+            padding: 1rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            align-content: center;
+        }
+
+        .content-col {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border-top: 3px solid var(--primary-blue);
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-col h4 {
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            margin: 0 0 0.5rem 0;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3rem;
+            font-weight: bold;
+        }
+
+        .content-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .content-col li {
+            position: relative;
+            padding-left: 1rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .content-col li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--highlight-red);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .content-col:nth-child(2) {
+            border-top-color: var(--header-gradient-start);
+        }
+
+        .content-col:nth-child(3) {
+            border-top-color: var(--highlight-orange);
+            background-color: #fffaf5;
+        }
+
+        /* --- CTA Section (Fixed 10%) --- */
+        .cta-section {
+            flex: 0 0 10%;
+            background: var(--text-dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            border-top: 4px solid var(--highlight-red);
+        }
+
+        .cta-text {
+            flex: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--highlight-red);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 3px 0 #b71c1c;
+            margin-right: 1.5rem;
+        }
+
+        .cta-details {
+            margin-right: 1rem;
+            text-align: right;
+        }
+
+        .cta-item {
+            font-size: 0.85rem;
+            margin: 0.1rem 0;
+        }
+
+        .qr-wrapper {
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+            height: 90px;
+            width: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .qr-code-img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .qr-label {
+            color: #333;
+            font-size: 8px;
+            margin-top: 2px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .a4-container {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                height: 100%;
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="a4-container">
+        <!-- Header -->
+        <div class="header">
+            <h2>2026年4月 新学期スタート</h2>
+            <h1>基礎学力テスト対策<br>＋ 受験準備</h1>
+            <div class="subtitle">プレミアム個別 ＋ 専門グループ ＋ <span style="border-bottom: 2px solid #ffd700;">独自ICTアプリ</span>
+            </div>
+        </div>
+
+        <!-- Main Visual -->
+        <div class="main-visual">
+            <div class="visual-container">
+                <!-- Left -->
+                <div class="visual-box">
+                    <div class="visual-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <h3>個別指導</h3>
+                    <p>1対1の徹底指導</p>
+                </div>
+                <div class="plus-sign">＋</div>
+                <!-- Right -->
+                <div class="visual-box">
+                    <div class="visual-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                        </svg>
+                    </div>
+                    <h3>グループ講座</h3>
+                    <p>競争力を養う集団</p>
+                </div>
+            </div>
+            <div class="catch-copy">ハイブリッド × アプリ活用で成績UP！</div>
+        </div>
+
+        <!-- Premium App Section (Updated with Portal Info) -->
+        <div class="app-section">
+            <div class="app-title">当校独自開発！学習ポータル＆アプリ<span class="new-badge">NEW</span></div>
+            <div class="app-features">
+                <!-- App 1: from Portal Title -->
+                <div class="app-item">
+                    <h5 style="color:#d32f2f;">基礎学力テスト<br>最前線</h5>
+                    <small>過去問傾向を徹底分析。<br>「今やるべき」が分かる！</small>
+                </div>
+                <!-- App 2: from OG Description -->
+                <div class="app-item">
+                    <h5 style="color:#1565c0;">英検大問１<br>徹底攻略</h5>
+                    <small>頻出単語と文法を完全網羅。<br>隙間時間でスコアアップ。</small>
+                </div>
+                <!-- App 3: Science & Social Studies -->
+                <div class="app-item">
+                    <h5 style="color:#2e7d32;">中学理社<br>完全攻略</h5>
+                    <small>重要用語を一問一答で総点検。<br>苦手をなくして得点源に！</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content-section">
+            <div class="content-col">
+                <h4>個別指導の強み</h4>
+                <ul>
+                    <li><strong>数学・英語／数学・理科</strong><br><small>※選択受講可能</small></li>
+                    <li>苦手科目を徹底的に<br>集中攻略</li>
+                    <li>一人ひとりのペースに<br>合わせた丁寧な指導</li>
+                </ul>
+            </div>
+
+            <div class="content-col">
+                <h4>グループ講座の利点</h4>
+                <ul>
+                    <li>毎週1回の定期講座で<br>学習リズムを確立</li>
+                    <li>全国模試の復習と解説で<br>実力アップ</li>
+                    <li>基礎学力テスト対策に<br>最適化</li>
+                </ul>
+            </div>
+
+            <div class="content-col">
+                <h4>期待できる効果</h4>
+                <ul>
+                    <li><strong>基礎学力テスト<br>スコア向上</strong></li>
+                    <li>5教科の総合的な<br>学力の底上げ</li>
+                    <li>高校入試に向けた<br>盤石な基礎固め</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <div class="cta-text">
+                <span style="color: #ffccbc; font-size: 0.8rem;">定員になり次第締め切り</span><br>
+                <a href="https://forms.gle/gZgDyY27NZBwBibh9" target="_blank" class="cta-button">お問い合わせはこちら！</a>
+            </div>
+            <div class="cta-details">
+                <div class="cta-item">Tel: <span style="font-family: monospace;">088-692-5483</span></div>
+                <div class="cta-item">受付 14:00〜22:00（日・祝除く）</div>
+            </div>
+            <!-- Live QR Code -->
+            <div class="qr-wrapper">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/gZgDyY27NZBwBibh9"
+                    alt="Portal QR" class="qr-code-img">
+                <div class="qr-label">アプリ体験</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

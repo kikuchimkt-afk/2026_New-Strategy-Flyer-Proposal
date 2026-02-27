@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Comparison Style - Logical Choice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: #ddd;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: none;
+            }
+
+            .sheet {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .vs-circle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            border: 4px solid white;
+            z-index: 20;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sheet">
+
+        <!-- Header -->
+        <header
+            class="h-[15%] flex flex-col items-center justify-center bg-slate-50 border-b border-slate-200 p-8 text-center">
+            <p class="text-slate-500 font-bold text-xs tracking-widest mb-2">徳島北・城南・市立・城北を目指すキミへ</p>
+            <h1 class="text-3xl font-black text-slate-900 leading-tight">
+                「なんとなく5教科」で合格できますか？<br>
+                <span class="text-blue-600">300点の分水嶺</span>を超えるための選択。
+            </h1>
+        </header>
+
+        <!-- Main Comparison Section -->
+        <section class="h-[60%] flex relative">
+            <!-- VS Badge -->
+            <div class="vs-circle">VS</div>
+
+            <!-- Left: Traditional / Risk -->
+            <div class="w-1/2 bg-slate-100 p-8 pt-12 text-slate-500 border-r border-slate-200 relative">
+                <div
+                    class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-300 text-white px-3 py-1 text-xs font-bold rounded-full">
+                    従来のアプローチ</div>
+                <h2 class="text-center font-bold text-xl mb-8">漠然とした全教科塾</h2>
+
+                <div class="space-y-8">
+                    <div class="text-center opacity-70">
+                        <i data-lucide="monitor-off" class="w-10 h-10 mx-auto mb-2"></i>
+                        <h3 class="font-bold text-sm mb-1">データ不在の指導</h3>
+                        <p class="text-xs">「なんとなく頑張る」精神論。<br>合格までの具体的な距離が不明。</p>
+                    </div>
+                    <div class="text-center opacity-70">
+                        <i data-lucide="book-open" class="w-10 h-10 mx-auto mb-2"></i>
+                        <h3 class="font-bold text-sm mb-1">一律の授業カリキュラム</h3>
+                        <p class="text-xs">「わかっている授業」を聞き、<br>「わからない弱点」が放置される。</p>
+                    </div>
+                    <div class="text-center opacity-70">
+                        <i data-lucide="alert-triangle" class="w-10 h-10 mx-auto mb-2"></i>
+                        <h3 class="font-bold text-sm mb-1">300点の壁で失速</h3>
+                        <p class="text-xs">基礎の穴が埋まらず、<br>300点付近で点数が頭打ちになる。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Our Method / Solution -->
+            <div class="w-1/2 bg-slate-900 text-white p-8 pt-12 relative overflow-hidden">
+                <!-- Background Accent -->
+                <div
+                    class="absolute top-0 right-0 w-64 h-64 bg-blue-600 rounded-full blur-[80px] opacity-20 pointer-events-none">
+                </div>
+
+                <div
+                    class="absolute top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-3 py-1 text-xs font-bold rounded-full shadow-lg border border-blue-400">
+                    ベストワンの解答</div>
+                <h2 class="text-center font-bold text-2xl mb-8 text-blue-300 drop-shadow">戦略的ハイブリッド</h2>
+
+                <div class="space-y-8 relative z-10">
+                    <div class="text-center">
+                        <i data-lucide="bar-chart-2" class="w-12 h-12 mx-auto mb-2 text-blue-400"></i>
+                        <h3 class="font-bold text-lg mb-1">300点・380点の数的目標</h3>
+                        <p class="text-xs text-slate-300">合格ラインから逆算した<br>明確な「数値目標」を設定。</p>
+                    </div>
+                    <div class="text-center">
+                        <i data-lucide="sliders" class="w-12 h-12 mx-auto mb-2 text-blue-400"></i>
+                        <h3 class="font-bold text-lg mb-1">個別×グループの最適解</h3>
+                        <p class="text-xs text-slate-300">プレミアム個別で「弱点」を破壊。<br>戦略グループで「基礎」を固める。</p>
+                    </div>
+                    <div class="text-center">
+                        <i data-lucide="smartphone" class="w-12 h-12 mx-auto mb-2 text-blue-400"></i>
+                        <h3 class="font-bold text-lg mb-1">独自アプリで効率最大化</h3>
+                        <p class="text-xs text-slate-300">「基礎学最前線」「中学理社攻略」<br>テクノロジーで隙を見せない。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof / CTA -->
+        <section class="flex-1 bg-white p-8 text-center flex flex-col justify-center items-center">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">どちらで受験を迎えますか？</h2>
+            <div
+                class="flex gap-4 items-center bg-blue-50 border border-blue-100 p-4 rounded-xl shadow-lg w-full max-w-2xl">
+                <div class="flex-1 text-left">
+                    <p class="font-bold text-slate-800 text-sm">迷っている時間はありません。</p>
+                    <p class="text-xs text-slate-600">まずは成績表をお持ちください。<br>合格への「正しい戦略」をお渡しします。</p>
+                </div>
+                <div class="flex items-center gap-4 border-l border-blue-200 pl-4">
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-slate-500">お問い合わせ</p>
+                        <p class="text-2xl font-black text-slate-900 tracking-tighter">088-692-5483</p>
+                    </div>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/gZgDyY27NZBwBibh9"
+                        class="w-14 h-14 rounded border border-slate-200">
+                </div>
+            </div>
+        </section>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dense Panel Style (Final)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .sheet {
+            width: 297mm;
+            height: 210mm;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 8mm;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .sheet {
+                width: 100%;
+                height: 100vh;
+                box-shadow: none;
+                padding: 6mm;
+                margin: 0;
+            }
+
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+        }
+
+        /* Watermark */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.02);
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+        }
+
+        /* Panel Styling */
+        .panel-box {
+            border: 1px solid;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .section-header {
+            padding: 2px 6px;
+            font-weight: 900;
+            border-left: 5px solid;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .header-red {
+            background: #fee2e2;
+            color: #991b1b !important;
+            border-color: #ef4444;
+        }
+
+        .header-blue {
+            background: #dbeafe;
+            color: #1e40af !important;
+            border-color: #3b82f6;
+        }
+
+        .header-green {
+            background: #dcfce7;
+            color: #166534 !important;
+            border-color: #22c55e;
+        }
+
+        .header-purple {
+            background: #f3e8ff;
+            color: #6b21a8 !important;
+            border-color: #a855f7;
+        }
+
+        .circle-num {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Text & Grid */
+        .dense-text {
+            font-size: 7.5pt;
+            line-height: 1.4;
+            text-align: justify;
+            letter-spacing: -0.01em;
+        }
+
+        .grid-bordered {
+            border: 1px solid #cbd5e1;
+        }
+
+        .grid-bordered>div {
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 2px 4px;
+        }
+
+        .grid-bordered>div:last-child {
+            border-right: none;
+        }
+
+        /* Process Flow Detail */
+        .phase-box {
+            border: 1px solid;
+            border-radius: 3px;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            background: #fff;
+        }
+
+        .phase-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            margin-top: 4px;
+        }
+
+        .phase-list li {
+            font-size: 6.5pt;
+            padding-left: 6px;
+            position: relative;
+            margin-bottom: 1px;
+            line-height: 1.2;
+            color: #475569;
+        }
+
+        .phase-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #94a3b8;
+        }
+
+        /* Utils */
+        .h-section-1 {
+            height: 53%;
+        }
+
+        .h-section-2 {
+            height: 47%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sheet">
+        <div class="watermark">CONFIDENTIAL ANALYSIS</div>
+
+        <!-- Header -->
+        <header class="flex justify-between items-end mb-2 h-[8%] shrink-0 relative z-10">
+            <div
+                class="bg-[#fffbeb] border-2 border-[#f59e0b] px-4 py-1.5 rounded flex-1 mr-3 h-full flex flex-col justify-center shadow-sm">
+                <div class="flex justify-between items-center mb-0.5">
+                    <span class="block text-[8px] font-bold text-amber-800 tracking-widest leading-none">■ 令和8年度 高校入試対策
+                        緊急分析資料</span>
+                    <span class="text-[7px] bg-red-600 text-white px-1.5 rounded-sm font-bold">重要</span>
+                </div>
+                <h1 class="text-2xl font-black leading-none tracking-tight text-slate-900">
+                    基礎学力テスト<span class="text-red-600 text-3xl mx-1 border-b-4 border-red-200">300点</span>の構造的障壁と
+                    <span class="text-blue-600 text-3xl mx-1 border-b-4 border-blue-200">380点</span>到達工程表
+                </h1>
+            </div>
+            <div class="text-right shrink-0 flex flex-col justify-end">
+                <div
+                    class="text-[7px] text-gray-500 font-bold border border-gray-300 px-1 py-0.5 bg-gray-50 mb-0.5 inline-block">
+                    Ref: 2026-FINAL-V5</div>
+                <div class="font-bold text-slate-700 text-[10px] leading-none">ベストワン<br>特別進学分析室</div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-12 gap-2 h-[92%] relative z-10">
+
+            <!-- COL 1 (Width 4) -->
+            <div class="col-span-4 flex flex-col gap-2 h-full">
+
+                <!-- 1-1 Current Status -->
+                <section class="panel-box bg-red-50/50 border-red-200 h-section-1">
+                    <h2 class="section-header header-red">
+                        <span class="circle-num bg-red-600">1</span>
+                        現状分析：300点の壁の正体
+                    </h2>
+                    <div class="p-2 flex-1 flex flex-col">
+                        <div class="text-[8px] font-bold text-red-700 mb-1 border-b border-red-200 pb-0.5">得点停滞のメカニズム
+                        </div>
+                        <p class="dense-text text-slate-700 mb-2">
+                            300点未満の層における最大の問題は、<span
+                                class="font-bold bg-white px-0.5 text-red-600 border border-red-100">「基礎知識の地盤沈下」</span>である。中1・中2範囲の未消化単元が累積し、新規学習内容（中3範囲）の理解を物理的に阻害。この状態で「演習量」のみを増やしても、穴の開いたバケツに水を注ぐ結果となる。
+                        </p>
+
+                        <!-- Mini Chart Area -->
+                        <div class="flex-1 bg-white border border-red-100 rounded p-1 mb-1 relative">
+                            <div
+                                class="absolute top-1 right-1 text-[6px] text-gray-400 border border-gray-200 px-1 rounded">
+                                Score Distribution</div>
+                            <div class="flex items-end justify-between h-full px-2 pb-1 gap-1">
+                                <div class="w-1/4 bg-gray-300 h-[30%] rounded-t"></div>
+                                <div class="w-1/4 bg-gray-400 h-[45%] rounded-t"></div>
+                                <div class="w-1/4 bg-red-300 h-[50%] rounded-t border-t-2 border-red-600 relative">
+                                    <div
+                                        class="absolute -top-4 -left-2 bg-red-600 text-white text-[7px] font-bold px-1 rounded shadow-md">
+                                        壁: 300</div>
+                                </div>
+                                <div class="w-1/4 bg-blue-200 h-[70%] rounded-t opacity-50"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded border border-red-100 p-1.5">
+                            <div class="text-[8px] font-bold text-red-700 mb-0.5">停滞を生む3大要因</div>
+                            <ul class="dense-text list-none space-y-0.5 text-[7pt]">
+                                <li><strong>① 知識の断片化：</strong>用語の丸暗記に終始し、事象の繋がり（なぜ？）が欠落。</li>
+                                <li><strong>② 思考停止：</strong>「考える」訓練不足により、応用問題・記述問題でフリーズする。</li>
+                                <li><strong>③ 処理速度：</strong>基礎計算の遅さが、テスト全体の時間配分を崩壊させている。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1-2 Targets -->
+                <section class="panel-box bg-blue-50/50 border-blue-200 h-section-2">
+                    <h2 class="section-header header-blue">
+                        <span class="circle-num bg-blue-600">2</span>
+                        目標設定：合格への必達数値
+                    </h2>
+                    <div class="p-2 flex flex-col gap-1.5 h-full">
+                        <!-- Target 1 -->
+                        <div
+                            class="bg-white p-1.5 rounded border border-blue-100 flex items-center justify-between shadow-sm">
+                            <div class="leading-none border-r border-gray-100 pr-2 mr-2">
+                                <span
+                                    class="text-[7px] font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded block text-center mb-0.5">MUST</span>
+                                <span class="text-[8px] font-bold text-slate-500">合格圏</span>
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-2xl font-black text-blue-700">320<span
+                                        class="text-[10px] ml-0.5">pts</span></span>
+                                <p class="text-[6.5pt] text-slate-500 leading-tight mt-0.5">
+                                    徳島北(普)・城南・市立のボーダー。これ以下は志望校変更リスク大。</p>
+                            </div>
+                        </div>
+                        <!-- Target 2 -->
+                        <div
+                            class="bg-white p-1.5 rounded border border-blue-100 flex items-center justify-between shadow-sm flex-1 relative overflow-hidden">
+                            <div
+                                class="absolute right-0 top-0 bg-yellow-400 w-4 h-4 transform rotate-45 translate-x-2 -translate-y-2">
+                            </div>
+                            <div class="leading-none border-r border-gray-100 pr-2 mr-2">
+                                <span
+                                    class="text-[7px] font-bold bg-red-100 text-red-800 px-1.5 py-0.5 rounded block text-center mb-0.5">GOAL</span>
+                                <span class="text-[8px] font-bold text-slate-500">進学圏</span>
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-3xl font-black text-red-600">380<span
+                                        class="text-[10px] ml-0.5">pts</span></span>
+                                <p class="text-[6.5pt] text-slate-500 leading-tight font-bold mt-0.5">国公立大学現役合格の指標。</p>
+                                <p class="text-[6.5pt] text-slate-400 leading-tight">入学後の上位30%を確保する水準。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COL 2 (Width 5) -->
+            <div class="col-span-5 flex flex-col h-full bg-white/50 rounded">
+
+                <!-- 2-1 Solution -->
+                <section class="panel-box bg-green-50/50 border-green-200 h-full">
+                    <h2 class="section-header header-green">
+                        <span class="circle-num bg-green-600">3</span>
+                        解決策：ハイブリッド戦略の導入
+                    </h2>
+
+                    <div class="p-2 flex flex-col h-full">
+                        <!-- Table -->
+                        <div
+                            class="grid grid-cols-3 grid-bordered bg-white text-[7.5pt] text-center mb-2 shadow-sm rounded overflow-hidden">
+                            <div class="bg-gray-100 font-bold py-1">比較項目</div>
+                            <div class="bg-gray-50 text-gray-500 py-1 font-bold">従来型指導</div>
+                            <div class="bg-green-100 text-green-900 py-1 font-bold border-b-2 border-green-500">本施策
+                                (Hybrid)</div>
+
+                            <div class="bg-gray-100 font-bold flex items-center justify-center">思考力<br><span
+                                    class="text-[6px] font-normal">(弱点)</span></div>
+                            <div class="flex items-center justify-center p-1 text-[7px] leading-tight">
+                                一律カリキュラム<br>質問待ちで受動的</div>
+                            <div class="bg-green-50 text-left p-1 border-l-2 border-green-500 vertical-align-middle">
+                                <span class="font-bold text-green-800 text-[8px] block">■ プレミアム個別</span>
+                                <span class="text-[6.5pt]">数英理の「解けない原因」を講師が即座に特定・修正。</span>
+                            </div>
+
+                            <div class="bg-gray-100 font-bold flex items-center justify-center">網羅性<br><span
+                                    class="text-[6px] font-normal">(基礎)</span></div>
+                            <div class="flex items-center justify-center p-1 text-[7px] leading-tight">
+                                宿題・自習依存<br>管理が届かない</div>
+                            <div class="bg-green-50 text-left p-1 border-l-2 border-green-500">
+                                <span class="font-bold text-green-800 text-[8px] block">■ 戦略グループ</span>
+                                <span class="text-[6.5pt]">独自アプリと演習講座で「5教科の穴」を物理的に埋める。</span>
+                            </div>
+                        </div>
+
+                        <!-- Spacer Text -->
+                        <div class="bg-white border border-green-100 p-1.5 rounded mb-2">
+                            <p class="dense-text text-[7pt] text-slate-600">
+                                <strong class="text-green-700">【戦略の核心】</strong>
+                                従来型の塾では「授業」に多くの時間を割くが、成績が上がるのは「演習」と「修正」の瞬間である。本施策では、アプリによる高速基礎定着（グループ）と、思考プロセスの修正（個別）を分業化し、無駄な時間を極限まで削減する。
+                            </p>
+                        </div>
+
+                        <!-- Process Flow -->
+                        <div class="bg-white p-2 rounded border border-green-200 flex-1 flex flex-col min-h-0">
+                            <div class="text-[8px] font-bold text-green-800 mb-1 border-b border-green-100 pb-0.5">
+                                成績向上のプロセス管理（ロードマップ）</div>
+                            <div class="flex justify-between gap-1 flex-1 items-stretch">
+
+                                <!-- Phase 1 -->
+                                <div class="phase-box bg-gray-50 border-gray-200">
+                                    <div
+                                        class="text-[8px] font-black text-center text-gray-700 border-b border-gray-200 pb-0.5 mb-1">
+                                        Phase 1: 現状</div>
+                                    <div class="text-center mb-1"><i data-lucide="cloud"
+                                            class="w-3 h-3 mx-auto text-gray-400"></i></div>
+                                    <ul class="phase-list">
+                                        <li>自己流学習の限界</li>
+                                        <li>努力と結果の不一致</li>
+                                        <li>苦手意識の固定化</li>
+                                    </ul>
+                                </div>
+
+                                <div
+                                    class="flex flex-col justify-center items-center text-gray-300 text-[6px] font-bold gap-0.5">
+                                    <span>▶</span><span>介入</span><span>▶</span>
+                                </div>
+
+                                <!-- Phase 2 -->
+                                <div class="phase-box bg-yellow-50 border-yellow-200">
+                                    <div
+                                        class="text-[8px] font-black text-center text-yellow-800 border-b border-yellow-200 pb-0.5 mb-1">
+                                        Phase 2: 投入</div>
+                                    <div class="text-center mb-1"><i data-lucide="zap"
+                                            class="w-3 h-3 mx-auto text-yellow-500"></i></div>
+                                    <ul class="phase-list">
+                                        <li>学習時間の強制確保</li>
+                                        <li>弱点項目の解析</li>
+                                        <li>成功体験の蓄積</li>
+                                    </ul>
+                                </div>
+
+                                <div
+                                    class="flex flex-col justify-center items-center text-gray-300 text-[6px] font-bold gap-0.5">
+                                    <span>▶</span><span>変革</span><span>▶</span>
+                                </div>
+
+                                <!-- Phase 3 -->
+                                <div class="phase-box bg-red-50 border-red-200 relative overflow-hidden">
+                                    <div
+                                        class="absolute inset-0 bg-red-100 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:4px_4px] opacity-30">
+                                    </div>
+                                    <div
+                                        class="text-[8px] font-black text-center text-red-800 border-b border-red-200 pb-0.5 mb-1 relative z-10">
+                                        Phase 3: 突破</div>
+                                    <div class="text-center mb-1 relative z-10"><i data-lucide="trending-up"
+                                            class="w-3 h-3 mx-auto text-red-500"></i></div>
+                                    <ul class="phase-list relative z-10">
+                                        <li><strong>380点</strong>への到達</li>
+                                        <li>応用力の開花</li>
+                                        <li>自律学習の確立</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COL 3 (Width 3) -->
+            <div class="col-span-3 flex flex-col gap-2 h-full">
+
+                <!-- 3-1 Tools -->
+                <section class="panel-box bg-purple-50/50 border-purple-200 h-section-1">
+                    <h2 class="section-header header-purple">
+                        <span class="circle-num bg-purple-600 text-[7px]"><i data-lucide="cpu"
+                                class="w-2 h-2"></i></span>
+                        独自導入ツール
+                    </h2>
+                    <div class="p-2 flex-1 flex flex-col gap-1.5">
+                        <p class="dense-text text-[7pt] text-slate-600 mb-0.5 leading-tight">
+                            脳科学に基づき、「記憶」と「演習」をデジタル管理。
+                        </p>
+                        <div
+                            class="bg-white p-1.5 rounded border border-purple-100 shadow-sm flex flex-col justify-center flex-1">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span
+                                    class="bg-purple-600 text-white text-[6px] font-bold px-1 rounded tracking-wider">APP
+                                    01</span>
+                                <span class="font-bold text-purple-900 text-[8px]">基礎学最前線</span>
+                            </div>
+                            <p class="text-[6.5pt] text-slate-500 leading-tight text-justify">
+                                過去20年分の出題傾向をAI解析。生徒ごとに「今解くべき問題」を自動生成し、最短ルートを敷く。
+                            </p>
+                        </div>
+                        <div
+                            class="bg-white p-1.5 rounded border border-purple-100 shadow-sm flex flex-col justify-center flex-1">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span
+                                    class="bg-purple-600 text-white text-[6px] font-bold px-1 rounded tracking-wider">APP
+                                    02</span>
+                                <span class="font-bold text-purple-900 text-[8px]">理社完全攻略</span>
+                            </div>
+                            <p class="text-[6.5pt] text-slate-500 leading-tight text-justify">
+                                ゲーム感覚で取り組める一問一答アプリ。重要語句2000語を完全暗記し、知識の漏れを塞ぐ。
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3-2 CTA -->
+                <section class="panel-box bg-yellow-50 border-yellow-400 h-section-2 shadow-md">
+                    <div class="bg-yellow-100 px-2 py-0.5 border-b border-yellow-200 text-center">
+                        <span class="text-[8px] font-black text-amber-900">緊急募集：新学期生</span>
+                    </div>
+
+                    <div class="p-2 flex-1 flex flex-col justify-between">
+                        <div class="bg-white p-1.5 rounded border border-amber-100">
+                            <div class="text-[7.5pt] font-bold text-slate-700 mb-0.5 border-b border-gray-100 pb-0.5">
+                                <i data-lucide="clipboard-list"
+                                    class="w-3 h-3 inline align-middle mr-0.5 text-amber-600"></i>
+                                学習相談会 (現状解析)
+                            </div>
+                            <p class="text-[6.5pt] text-slate-600 leading-tight text-justify">
+                                成績表を持参されたい。合格ラインまでの「正確な距離」と、そこを埋める「戦術」を提示する。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-1 rounded border-2 border-yellow-400 text-center mt-1">
+                            <div class="text-[6px] font-bold text-slate-400 tracking-widest uppercase mb-0.5">Contact
+                            </div>
+                            <div class="text-xl font-black text-slate-900 leading-none tracking-tighter mb-0.5">
+                                088-692-5483</div>
+                            <div
+                                class="flex items-center justify-center gap-1 bg-slate-50 p-0.5 rounded border border-slate-100">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/gZgDyY27NZBwBibh9"
+                                    class="w-8 h-8 border border-slate-200">
+                                <div class="text-left">
+                                    <div class="text-[7px] font-bold text-slate-700 leading-none mb-0.5">Web予約</div>
+                                    <div class="text-[6px] text-slate-500 leading-none whitespace-nowrap">24h受付中</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-1 right-3 text-[6px] text-gray-400 text-right w-full z-0">
+            ※本資料は2026年度高校入試に向けた内部資料を一部公開したものです。数値は目安であり、合格を保証するものではありません。
+        </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

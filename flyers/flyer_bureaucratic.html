@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bureaucratic Panel Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+            background: #f0f0f0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            color: #000;
+        }
+
+        .sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 24mm 20mm;
+            /* Standard formal margins */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: none;
+            }
+
+            .sheet {
+                width: 100%;
+                height: 100%;
+                box-shadow: none;
+                padding: 20mm;
+            }
+        }
+
+        /* Bureaucratic Styling Utilities */
+        .panel-box {
+            border: 2px solid #000;
+            margin-bottom: 12px;
+            padding: 10px;
+        }
+
+        .panel-header {
+            background: #e5e5e5;
+            border-bottom: 1px solid #000;
+            font-weight: 800;
+            padding: 4px 8px;
+            font-size: 14pt;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 24pt;
+            font-weight: 900;
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .gothic {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        .mincho {
+            font-family: 'Shippori Mincho', serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+            margin: 10px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+        }
+
+        th {
+            background: #f2f2f2;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .point-circle {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 1px solid #000;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 16px;
+            font-size: 10pt;
+            margin-right: 4px;
+        }
+
+        .underline-emphasis {
+            background: linear-gradient(transparent 60%, #ffff00 60%);
+            /* Yellow highlighter style for realism */
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sheet">
+
+        <!-- Document Meta -->
+        <div class="flex justify-between items-end mb-4 border-b border-black pb-2">
+            <div class="text-[10pt]">令和8年度 高校入試対策資料</div>
+            <div class="text-[10pt] text-right">資料番号：2026-TKS-01<br>作成：ベストワン</div>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="panel-title">
+            徳島県基礎学力テストにおける<br>
+            「300点」の分水嶺と得点力向上への道筋
+        </h1>
+
+        <!-- Section 1: Current Analysis -->
+        <div class="panel-box">
+            <div class="panel-header">
+                <span>１．現状認識と課題（300点の壁）</span>
+            </div>
+            <div class="p-2 text-[11pt] leading-relaxed">
+                <p class="mb-2">
+                    <span class="point-circle">1</span>
+                    徳島北・城南・市立・城北等の旧総合選抜校への合格には、基礎学力テストにおいて<span class="underline-emphasis">300点の到達が必要不可欠</span>である。
+                </p>
+                <p class="mb-2">
+                    <span class="point-circle">2</span>
+                    しかしながら、300点未満の生徒層においては、基礎知識の欠落が散見され、単純な演習量の増加のみでは成績向上が見込めない状況にある。
+                </p>
+                <div class="bg-gray-100 border border-black p-3 mt-2 flex justify-around text-center">
+                    <div>
+                        <div class="text-[9pt] font-bold border-b border-black mb-1">合格最低ライン</div>
+                        <div class="text-[16pt] font-black gothic">320点</div>
+                    </div>
+                    <div class="text-2xl pt-2">⇒</div>
+                    <div>
+                        <div class="text-[9pt] font-bold border-b border-black mb-1">国公立大進学水準</div>
+                        <div class="text-[16pt] font-black gothic">380点</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Comparative Analysis (Table) -->
+        <div class="panel-box">
+            <div class="panel-header">
+                <span>２．指導方針の比較検討</span>
+            </div>
+            <div class="p-2">
+                <p class="text-[10pt] mb-2">従来型の画一的な学習指導と、本対策（ハイブリッド型）の比較は以下の通りである。</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="20%">区分</th>
+                            <th width="40%">従来型指導（集団・自立）</th>
+                            <th width="40%">本対策（ハイブリッド型）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-center">課題分析</td>
+                            <td>生徒本人の感覚に依存</td>
+                            <td class="font-bold">データに基づく客観的数値を提示</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center">弱点克服</td>
+                            <td>網羅的演習（非効率）</td>
+                            <td class="font-bold">プレミアム個別指導による一点突破</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center">基礎定着</td>
+                            <td>宿題依存（定着率低）</td>
+                            <td class="font-bold">戦略グループ＋独自アプリによる徹底反復</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 3: Concrete Measures -->
+        <div class="panel-box flex-1">
+            <div class="panel-header">
+                <span>３．具体的施策（ハイブリッド戦略の採用）</span>
+            </div>
+            <div class="p-2 grid grid-cols-2 gap-4 h-full">
+                <!-- Proposal A -->
+                <div class="border border-black p-2 relative">
+                    <div class="absolute -top-3 left-2 bg-white px-2 font-bold text-[10pt] border border-black">
+                        施策①：プレミアム個別指導</div>
+                    <ul class="list-disc pl-5 pt-3 text-[10pt] space-y-1">
+                        <li><strong>対象教科：</strong>数学・英語（または理科）</li>
+                        <li><strong>目的：</strong>「応用力」および「思考力」の養成。</li>
+                        <li><strong>手法：</strong>専任講師によるマンツーマン指導を実施し、誤答傾向の分析と対策を行う。</li>
+                        <li><strong>目標：</strong>各教科60点以上の安定化。</li>
+                    </ul>
+                </div>
+                <!-- Proposal B -->
+                <div class="border border-black p-2 relative">
+                    <div class="absolute -top-3 left-2 bg-white px-2 font-bold text-[10pt] border border-black">
+                        施策②：戦略グループ講座</div>
+                    <ul class="list-disc pl-5 pt-3 text-[10pt] space-y-1">
+                        <li><strong>対象教科：</strong>5教科全般（理社・英単語含む）</li>
+                        <li><strong>目的：</strong>「基礎力」の盤石化と「ケアレスミス」の撲滅。</li>
+                        <li><strong>ツール：</strong>独自開発アプリ「基礎学最前線」「中学理社攻略」を併用。</li>
+                        <li><strong>経済性：</strong>高いコストパフォーマンスを実現。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Action Call (Official Footer) -->
+        <div class="mt-auto border-t-2 border-black pt-4 flex justify-between items-center">
+            <div>
+                <h3 class="font-bold text-[12pt] mb-1">【本件に関するお問い合わせ】</h3>
+                <p class="text-[10pt]">
+                    まずは「学力テスト成績表」を持参の上、学習相談会へ参加されたい。<br>
+                    現状と合格ラインとの乖離（ギャップ）を定量的に分析し、是正策を提示する。
+                </p>
+            </div>
+            <div class="flex items-center border border-black p-2 gap-4 bg-white">
+                <div class="text-right">
+                    <div class="text-[9pt]">受付窓口</div>
+                    <div class="text-[16pt] font-black gothic leading-none">088-692-5483</div>
+                </div>
+                <div class="border-l border-black pl-4">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/gZgDyY27NZBwBibh9"
+                        width="60" height="60">
+                    <div class="text-[8pt] text-center mt-1">Web予約</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
