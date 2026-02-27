@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徳島県基礎学力テスト対策・高校入試分析レポート</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b', /* Slate-ish Navy for text */
+                            900: '#0f172a', /* Deep header */
+                        },
+                        brand: {
+                            blue: '#eaf4fc', /* Quote box bg */
+                            text: '#2c3e50',
+                            accent: '#d32f2f', /* Red for emphasis */
+                            gold: '#bfa15f'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #e2e2e2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .sheet {
+            width: 210mm;
+            height: 297mm;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Print Settings */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                display: block;
+            }
+
+            .sheet {
+                width: 100%;
+                height: 100vh;
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+
+        /* Custom Underline for Quote */
+        .highlight-line {
+            background: linear-gradient(transparent 70%, #a5d8ff 70%);
+            display: inline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sheet">
+
+        <!-- 1. HEADER (Top 22%) -->
+        <header class="h-[22%] bg-navy-900 relative flex flex-col justify-center px-12 overflow-hidden z-10 text-white">
+            <!-- Subtle Grid Pattern -->
+            <div class="absolute inset-0 opacity-10"
+                style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;">
+            </div>
+
+            <div class="relative z-20">
+                <div class="flex items-center gap-3 mb-2">
+                    <span
+                        class="bg-white/10 px-2 py-0.5 text-[10px] tracking-widest uppercase border border-white/20">Tokushima
+                        Report</span>
+                    <span class="text-xs text-slate-300 font-medium">徳島県 高校入試分析</span>
+                </div>
+
+                <h1 class="font-serif font-black text-5xl tracking-tight leading-tight mb-2">
+                    <span class="text-sky-300 text-6xl">300</span>点が、<br>
+                    勝負の<span class="relative z-10 inline-block">分水嶺<span
+                            class="absolute bottom-1 left-0 w-full h-3 bg-red-600/80 -z-10"></span></span>。
+                </h1>
+
+                <p class="text-sm font-medium text-slate-300 mt-1">
+                    旧総合選抜校（城東・城南・市立・城北等）への出願ラインを越えるために。
+                </p>
+            </div>
+        </header>
+
+        <!-- 2. INSIGHT SECTION (Quote & Reason) (20%) -->
+        <section class="h-[20%] px-12 py-6 bg-white flex items-center justify-between gap-8 border-b border-slate-100">
+            <!-- Left: Logic -->
+            <div class="flex-1 space-y-3">
+                <h2 class="text-lg font-bold text-navy-800 flex items-center gap-2">
+                    <span
+                        class="bg-navy-900 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-serif">Q</span>
+                    なぜ「300点」なのか？
+                </h2>
+                <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-green-600 mt-1 shrink-0"></i>
+                        <p class="text-xs font-medium text-slate-700 leading-relaxed">
+                            <span
+                                class="font-bold text-navy-900">学力テスト総合300点</span>を安定させると、基礎学で350〜380点の安全圏に届く相関データがあります。
+                        </p>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-green-600 mt-1 shrink-0"></i>
+                        <p class="text-xs font-medium text-slate-700 leading-relaxed">
+                            「応用問題で点をもぎ取る力」の証明となるのが、各教科60点のラインです。
+                        </p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right: Quote Box (Aesthetic Match) -->
+            <div
+                class="w-[45%] h-full bg-brand-blue rounded-xl flex flex-col justify-center items-center p-6 relative border border-blue-100/50 shadow-sm">
+                <!-- Quote Icon -->
+                <span class="absolute top-4 left-6 text-4xl text-blue-200 font-serif leading-none">“</span>
+
+                <p class="text-center font-serif text-sm leading-7 text-navy-800 tracking-wide">
+                    データに由来する指導だから、<br>
+                    「なんとなく」ではなく<br>
+                    <span class="border-b-2 border-blue-300 font-bold">「どこまで上げるか」</span>が<br>
+                    ハッキリします。
+                </p>
+
+                <span
+                    class="absolute bottom-4 right-6 text-4xl text-blue-200 font-serif leading-none rotate-180">“</span>
+            </div>
+        </section>
+
+        <!-- 3. STRATEGY SECTION (33%) -->
+        <section class="h-[33%] bg-slate-50 px-12 py-6">
+            <div class="text-center mb-5">
+                <h2 class="font-serif font-bold text-xl text-navy-900">
+                    300点を越えるための<span class="text-brand-accent">「設計図」</span>
+                </h2>
+                <p class="text-[10px] text-slate-500 mt-1">「個別だけ」でも「集団だけ」でもない、ハイブリッド戦略</p>
+            </div>
+
+            <div class="flex gap-4 h-[75%]">
+                <!-- Premium Individual -->
+                <div
+                    class="flex-1 bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col relative overflow-hidden group hover:border-blue-300 transition-colors">
+                    <div
+                        class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl">
+                        コア科目</div>
+                    <div class="flex flex-col items-center mb-3">
+                        <div
+                            class="w-10 h-10 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-2">
+                            <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900">プレミアム個別指導</h3>
+                    </div>
+                    <p class="text-[11px] text-slate-600 text-center leading-relaxed mb-4">
+                        <span class="font-bold bg-blue-50 text-blue-800 px-1">数学＋英語</span> (or理科)を一点突破。<br>
+                        講師固定で「できない」を徹底的に潰す。
+                    </p>
+                    <div class="mt-auto bg-slate-100 text-slate-600 text-[10px] text-center py-1 rounded font-bold">
+                        目標：各教科60点の安定化
+                    </div>
+                </div>
+
+                <!-- Plus Icon -->
+                <div class="flex items-center justify-center text-slate-300">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </div>
+
+                <!-- Strategy Group -->
+                <div
+                    class="flex-1 bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col relative overflow-hidden group hover:border-green-300 transition-colors">
+                    <div
+                        class="absolute top-0 right-0 bg-green-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl">
+                        5教科対応</div>
+                    <div class="flex flex-col items-center mb-3">
+                        <div
+                            class="w-10 h-10 bg-green-50 text-green-600 rounded-full flex items-center justify-center mb-2">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900">戦略グループ講座</h3>
+                    </div>
+                    <p class="text-[11px] text-slate-600 text-center leading-relaxed mb-4">
+                        全国模試の傾向分析と対策。<br>
+                        個別の<span class="text-red-600 font-bold">約半額</span>で5教科をカバー。
+                    </p>
+
+                    <!-- App Badges -->
+                    <div class="mt-auto flex flex-wrap justify-center gap-1.5">
+                        <span
+                            class="text-[9px] bg-green-50 text-green-700 border border-green-100 px-1.5 py-0.5 rounded">基礎学最前線</span>
+                        <span
+                            class="text-[9px] bg-green-50 text-green-700 border border-green-100 px-1.5 py-0.5 rounded">中学理社攻略</span>
+                        <span
+                            class="text-[9px] bg-green-50 text-green-700 border border-green-100 px-1.5 py-0.5 rounded">英検大問1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CTA (Remaining%) -->
+        <footer
+            class="flex-1 bg-navy-900 text-white px-12 py-6 flex items-center justify-between relative overflow-hidden">
+            <!-- Decorative circle -->
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
+
+            <div class="z-10">
+                <p class="text-xs text-sky-300 font-bold tracking-wider mb-1">2026年度 新学期生受付中</p>
+                <div class="text-2xl font-bold font-serif mb-2">
+                    まずは「現在地」を知ることから。
+                </div>
+                <p class="text-[11px] text-slate-400 max-w-sm leading-relaxed">
+                    成績表をお持ちいただければ、「300点ライン」までの距離と、<br>
+                    志望校合格への具体的なプランを「見える化」します。
+                </p>
+            </div>
+
+            <div class="z-10 bg-white text-navy-900 rounded-lg p-3 pl-5 flex items-center gap-4 shadow-lg shrink-0">
+                <div>
+                    <div class="text-[10px] text-slate-500 font-bold mb-[-2px]">お電話でのご予約</div>
+                    <div class="text-xl font-black font-mono tracking-tighter">088-692-5483</div>
+                </div>
+                <div class="w-px h-8 bg-slate-200"></div>
+                <!-- Live QR Code -->
+                <div class="bg-white">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/gZgDyY27NZBwBibh9"
+                        alt="Portal QR" class="w-10 h-10 object-contain">
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

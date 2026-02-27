@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cost Analysis Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Global Settings */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #1e293b;
+        }
+
+        .sheet {
+            width: 297mm;
+            height: 210mm;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 8mm;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .sheet {
+                width: 100%;
+                height: 100vh;
+                box-shadow: none;
+                padding: 5mm;
+                margin: 0;
+            }
+
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+        }
+
+        /* Typography & Utilities */
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .text-dense {
+            font-size: 7.5pt;
+            line-height: 1.35;
+            text-align: justify;
+            letter-spacing: -0.025em;
+        }
+
+        .text-micro {
+            font-size: 6pt;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        /* Table Styles */
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8pt;
+            height: 100%;
+        }
+
+        .financial-table th,
+        .financial-table td {
+            border: 1px solid #94a3b8;
+            padding: 2px 4px;
+        }
+
+        .financial-table th {
+            font-weight: 700;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .financial-table td.num {
+            text-align: right;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 500;
+            letter-spacing: -0.05em;
+        }
+
+        .financial-table td.label {
+            text-align: left;
+            font-weight: 700;
+            background-color: #f8fafc;
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 2.2fr 5.5fr 2.3fr;
+            gap: 4px;
+            height: 100%;
+        }
+
+        /* Components */
+        .report-header {
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 3mm;
+            padding-bottom: 1mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+        }
+
+        .section-title {
+            font-size: 9pt;
+            font-weight: 900;
+            color: #0f172a;
+            border-left: 4px solid #0f172a;
+            padding-left: 4px;
+            margin-bottom: 2mm;
+            line-height: 1;
+        }
+
+        .h-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .box-border {
+            border: 1px solid #64748b;
+            padding-bottom: 1mm;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sheet">
+
+        <!-- Header -->
+        <div class="report-header h-[6%] shrink-0">
+            <div>
+                <div class="text-[7pt] text-slate-500 font-bold tracking-widest uppercase mb-0.5">Confidential:
+                    Financial Risk Analysis</div>
+                <h1 class="text-[18pt] font-black leading-none tracking-tighter">大学進学資金計画書 <span
+                        class="text-[11pt] font-bold text-slate-600 ml-2">ー 進路分岐による最終トータルコスト比較 ー</span></h1>
+            </div>
+            <div class="text-right">
+                <div class="text-[8pt] font-bold">作成日: 令和7年12月25日</div>
+                <div class="text-[7pt] text-slate-500">Ver 4.2 (High Density)</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid-container h-[94%]">
+
+            <!-- LEFT: 徳島県の特殊事情 (2.2fr) -->
+            <div class="h-section">
+                <div class="section-title">01. 徳島県高校入試の構造的リスク</div>
+                <div class="box-border bg-slate-50 border-slate-300 p-2">
+                    <p class="text-[8pt] font-bold mb-3 text-justify leading-[1.4]">
+                        首都圏と異なり、徳島県には「進学校としての私立」の選択肢が極めて少ない（文理中は中高一貫主体）。公立不合格は、単なる学校変更ではなく、学習環境と将来のコスト構造の劇的な悪化を意味する。
+                    </p>
+
+                    <div class="flex-1 flex flex-col gap-2">
+                        <!-- Fact 1 -->
+                        <div class="bg-white border border-slate-200 p-2 shadow-sm flex-1">
+                            <h3 class="text-[8.5pt] font-black mb-1 flex items-center gap-1 text-slate-800">
+                                <i data-lucide="alert-triangle" class="w-3 h-3 text-red-600"></i> 「私立＝滑り止め」の現実
+                            </h3>
+                            <p class="text-[7.8pt] leading-[1.35] text-slate-700 text-justify">
+                                多くの私立高は特進クラスを設けているが、国公立合格実績の大半は一部の特待生や中高一貫生が占める。高校からの入学生が、公立トップ校と同等の進学サポートを享受できる環境は限定的である。
+                            </p>
+                        </div>
+
+                        <!-- Fact 2 -->
+                        <div class="bg-white border border-slate-200 p-2 shadow-sm flex-1">
+                            <h3 class="text-[8.5pt] font-black mb-1 flex items-center gap-1 text-slate-800">
+                                <i data-lucide="trending-down" class="w-3 h-3 text-red-600"></i> 負の連鎖（ドミノ）
+                            </h3>
+                            <p class="text-[7.8pt] leading-[1.35] text-slate-700 text-justify">
+                                「公立不合格」の精神的ショックは大きく、学習意欲の減退を招く。その結果、大学入試でも「推薦枠」を逃し、コストの高い「一般入試・私立大・浪人」ルートへ流れる傾向が統計的に顕著である。
+                            </p>
+                        </div>
+
+                        <!-- Fact 3 -->
+                        <div class="bg-red-50 border border-red-200 p-2 shadow-sm mt-auto">
+                            <h3 class="text-[8.5pt] font-black mb-1 text-red-800">結論</h3>
+                            <p class="text-[8.5pt] leading-tight text-red-900 font-bold text-justify">
+                                経済的合理性の観点から「公立合格」は絶対防衛ラインである。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTER: 詳細コストシミュレーション (5.5fr) -->
+            <div class="h-section">
+                <div class="section-title">02. 【学費・生活費完全網羅】進路別6年間支出明細</div>
+                <div class="box-border border-slate-400 p-0 overflow-hidden bg-white">
+                    <table class="financial-table">
+                        <thead>
+                            <tr class="h-[34px]">
+                                <th class="w-[14%] bg-gray-600 text-white text-[8pt]">費目</th>
+                                <th class="w-[20%] bg-blue-50 text-blue-900 border-blue-300">
+                                    <div class="text-[8.5pt] font-black">① 最強(県内)</div>
+                                    <div class="text-[7pt] font-normal leading-tight">公立 ▶ <br><strong>国公立(自宅)</strong>
+                                    </div>
+                                </th>
+                                <th class="w-[20%] bg-teal-50 text-teal-900 border-teal-300">
+                                    <div class="text-[8.5pt] font-black">② 理想(県外)</div>
+                                    <div class="text-[7pt] font-normal leading-tight">公立 ▶ <br><strong>国公立(下宿)</strong>
+                                    </div>
+                                </th>
+                                <th class="w-[20%] bg-slate-100 text-slate-900 border-slate-300">
+                                    <div class="text-[8.5pt] font-black">③ 一般(県外)</div>
+                                    <div class="text-[7pt] font-normal leading-tight">公立 ▶ <br><strong>私立大(下宿)</strong>
+                                    </div>
+                                </th>
+                                <th class="w-[26%] bg-rose-50 text-rose-900 border-rose-300">
+                                    <div class="text-[8.5pt] font-black">④ 危険(1浪)</div>
+                                    <div class="text-[7pt] font-normal leading-tight">私立 ▶ <span
+                                            class="bg-rose-600 text-white px-0.5">1浪</span> ▶
+                                        <br><strong>私立大(下宿)</strong></div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-[8.2pt]">
+                            <!-- 高校区分 -->
+                            <tr class="bg-slate-100">
+                                <td colspan="5" class="text-[7.5pt] font-bold px-2 py-0 border-b border-slate-300">▼
+                                    高校3年間 (A)</td>
+                            </tr>
+                            <tr>
+                                <td class="label">入学金・授業料</td>
+                                <td class="num bg-blue-50/20">450,000</td>
+                                <td class="num bg-teal-50/20">450,000</td>
+                                <td class="num bg-slate-50/20">450,000</td>
+                                <td class="num font-bold text-rose-700 bg-rose-50/20">1,800,000</td>
+                            </tr>
+                            <tr>
+                                <td class="label">諸費・通学費</td>
+                                <td class="num bg-blue-50/20">450,000</td>
+                                <td class="num bg-teal-50/20">450,000</td>
+                                <td class="num bg-slate-50/20">450,000</td>
+                                <td class="num bg-rose-50/20">1,350,000</td>
+                            </tr>
+
+                            <!-- 浪人区分 -->
+                            <tr class="bg-slate-100">
+                                <td colspan="5" class="text-[7.5pt] font-bold px-2 py-0 border-b border-slate-300">▼
+                                    浪人期間 (B) ※予備校費+受験料</td>
+                            </tr>
+                            <tr>
+                                <td class="label text-rose-700">予備校・受験料</td>
+                                <td class="num bg-blue-50/20">-</td>
+                                <td class="num bg-teal-50/20">-</td>
+                                <td class="num bg-slate-50/20">-</td>
+                                <td class="num font-black text-rose-600 bg-rose-100 border-rose-300">1,500,000</td>
+                            </tr>
+
+                            <!-- 大学区分 -->
+                            <tr class="bg-slate-100">
+                                <td colspan="5" class="text-[7.5pt] font-bold px-2 py-0 border-b border-slate-300">▼
+                                    大学4年間 (C)</td>
+                            </tr>
+                            <tr>
+                                <td class="label">入学金</td>
+                                <td class="num bg-blue-50/20">282,000</td>
+                                <td class="num bg-teal-50/20">282,000</td>
+                                <td class="num bg-slate-50/20">250,000</td>
+                                <td class="num bg-rose-50/20">250,000</td>
+                            </tr>
+                            <tr>
+                                <td class="label">授業料(4年間)</td>
+                                <td class="num font-bold bg-blue-50/20">2,143,200</td>
+                                <td class="num font-bold bg-teal-50/20">2,143,200</td>
+                                <td class="num bg-slate-50/20">4,400,000</td>
+                                <td class="num font-bold text-rose-700 bg-rose-50/20">4,400,000</td>
+                            </tr>
+                            <tr>
+                                <td class="label">施設・教科書代</td>
+                                <td class="num bg-blue-50/20">200,000</td>
+                                <td class="num bg-teal-50/20">400,000</td>
+                                <td class="num bg-slate-50/20">800,000</td>
+                                <td class="num bg-rose-50/20">800,000</td>
+                            </tr>
+
+                            <!-- 生活費区分 -->
+                            <tr class="bg-slate-100">
+                                <td colspan="5" class="text-[7.5pt] font-bold px-2 py-0 border-b border-slate-300">▼
+                                    生活費・仕送り (D) ※自宅0円／下宿12万</td>
+                            </tr>
+                            <tr>
+                                <td class="label">家賃・生活費総額</td>
+                                <td class="num font-bold text-blue-600 bg-blue-50/20">0</td>
+                                <td class="num font-bold text-teal-800 bg-teal-50/20">5,760,000</td>
+                                <td class="num bg-slate-50/20">5,760,000</td>
+                                <td class="num font-bold text-rose-700 bg-rose-50/20">5,760,000</td>
+                            </tr>
+
+                            <!-- TOTAL -->
+                            <tr class="border-t-2 border-black h-[45px]">
+                                <td class="label bg-slate-800 text-white font-black text-[10pt] border-slate-800">
+                                    総支出額<br><span class="text-[7pt] font-normal">(A+B+C+D)</span></td>
+                                <td
+                                    class="num font-black text-[13pt] text-blue-800 bg-blue-100 border-blue-300 align-middle">
+                                    3,525,200</td>
+                                <td
+                                    class="num font-black text-[13pt] text-teal-800 bg-teal-100 border-teal-300 align-middle">
+                                    9,485,200</td>
+                                <td
+                                    class="num font-black text-[12pt] text-slate-800 bg-slate-100 border-slate-300 align-middle text-[10pt]">
+                                    12,110,000</td>
+                                <td
+                                    class="num font-black text-[14pt] text-rose-600 bg-rose-100 border-rose-300 align-middle">
+                                    15,860,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="px-2 py-1.5 bg-slate-50 border-t border-slate-400 flex-1 flex items-center">
+                        <p class="text-[7pt] text-slate-600 text-justify leading-[1.25] font-bold">
+                            [算出根拠・備考] <br>
+                            ●国公立大(①②): 文科省標準額(入学金28.2万/授業料53.58万)。自宅通学(①)は生活費0円算定。
+                            ●私立大(③④): 文系平均(授業料等約110万)。下宿生生活費: JASSO調査(月12万×48ヶ月=576万)。
+                            ●浪人費用: 都市部大手予備校(150万)。
+                            <span
+                                class="text-rose-600">※①と④の差額は1,200万円を超える。これは徳島県内での新築住宅購入時の頭金、あるいは老後資金の大部分に相当する致命的な金額差である。</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: ROI分析 (2.3fr) -->
+            <div class="h-section">
+                <div class="section-title">03. 財務リスク分析と結論</div>
+                <div class="box-border bg-slate-800 text-white border-slate-900 gap-1 p-1 !pb-1">
+
+                    <!-- Graph Simulation (4-Pattern Comparison) -->
+                    <div class="bg-white rounded p-1 text-slate-900 border border-slate-600 flex flex-col h-[40%]">
+                        <h3
+                            class="text-[8pt] font-black mb-1 text-center bg-slate-100 py-0.5 border-b border-slate-200">
+                            生涯コスト比較 (単位:万)</h3>
+                        <div class="flex-1 flex items-end justify-between px-2 pb-4 relative border-b border-slate-400">
+
+                            <!-- Dashed Reference Line from Low Bar -->
+                            <div
+                                class="absolute bottom-[22%] left-0 right-0 h-px border-t border-dashed border-slate-300 z-0">
+                            </div>
+
+                            <!-- Bar 1 (Best) -->
+                            <div class="w-[20%] flex flex-col justify-end items-center group relative z-10"
+                                style="height: 22%">
+                                <span class="text-[8.5pt] font-black text-blue-700 leading-none mb-0.5">352</span>
+                                <div class="w-full bg-blue-600 h-full border border-blue-700 shadow-sm relative"></div>
+                                <div
+                                    class="absolute -bottom-5 w-[140%] text-center text-[6pt] font-bold text-slate-700 leading-tight">
+                                    国公立<br>自宅</div>
+                            </div>
+
+                            <!-- Bar 2 (Ideal) -->
+                            <div class="w-[20%] flex flex-col justify-end items-center group relative z-10 opacity-70"
+                                style="height: 60%">
+                                <span class="text-[8.5pt] font-bold text-teal-700 leading-none mb-0.5">948</span>
+                                <div class="w-full bg-teal-500 h-full border border-teal-600 shadow-sm relative"></div>
+                                <div
+                                    class="absolute -bottom-5 w-[140%] text-center text-[6pt] font-bold text-slate-500 leading-tight">
+                                    国公立<br>下宿</div>
+                            </div>
+
+                            <!-- Bar 3 (Standard) -->
+                            <div class="w-[20%] flex flex-col justify-end items-center group relative z-10"
+                                style="height: 76%">
+                                <span class="text-[8.5pt] font-bold text-slate-600 leading-none mb-0.5">1,211</span>
+                                <div class="w-full bg-slate-400 h-full border border-slate-500 shadow-sm relative">
+                                </div>
+                                <div
+                                    class="absolute -bottom-5 w-[140%] text-center text-[6pt] font-bold text-slate-500 leading-tight">
+                                    私大<br>下宿</div>
+                            </div>
+
+                            <!-- Bar 4 (Risk) -->
+                            <div class="w-[20%] flex flex-col justify-end items-center group relative z-10"
+                                style="height: 100%">
+                                <span class="text-[9pt] font-black text-rose-600 leading-none mb-0.5">1,586</span>
+                                <div
+                                    class="w-full bg-rose-500 h-full border border-rose-600 shadow-sm relative flex flex-col justify-end">
+                                </div>
+                                <div
+                                    class="absolute -bottom-5 w-[140%] text-center text-[5.5pt] font-bold text-rose-800 leading-tight">
+                                    浪人<br>私大</div>
+                            </div>
+
+                            <!-- Difference Marker -->
+                            <div
+                                class="absolute top-0 right-[-4px] bottom-[22%] w-[6px] border-r-2 border-t-2 border-b-2 border-red-500 rounded-r flex items-center justify-start z-20">
+                                <div
+                                    class="absolute right-[4px] bg-red-600 text-white text-[7.5pt] font-black px-1.5 py-0.5 rounded shadow-md whitespace-nowrap">
+                                    差額 1,234万
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analysis Text (Merged) -->
+                    <div class="flex-1 flex flex-col gap-1 overflow-visible justify-between text-justify">
+
+                        <!-- 1. Narrow Gate (Blue) -->
+                        <div class="pl-1 border-l-2 border-blue-400 bg-slate-700/30">
+                            <h4 class="text-[7.5pt] font-bold text-blue-300 leading-none mb-0.5">▼ 「国公立×自宅」の狭き門</h4>
+                            <p class="text-[7pt] leading-[1.25] text-slate-300 text-justify">
+                                徳島の保護者が最も望む<span
+                                    class="text-white font-bold">①ルート（総額350万）</span>は、定員・難易度を考慮すると極めて狭き門である。ここを目指すならば、高校入試段階で最低でも<strong
+                                    class="text-blue-100">城東・城南・北の上位合格</strong>が必須条件となる。
+                            </p>
+                        </div>
+
+                        <!-- 2. Local Private (Yellow) -->
+                        <div class="pl-1 border-l-2 border-yellow-500 bg-slate-700/30">
+                            <h4 class="text-[7.5pt] font-bold text-yellow-400 leading-none mb-0.5">▼ 「地元私大」という経済的妥協</h4>
+                            <p class="text-[7pt] leading-[1.25] text-slate-300 text-justify">
+                                「②私大・自宅」は一見安価だが、お子様の<strong
+                                    class="text-white">将来の可能性（就職・キャリア）を県内に限定する</strong>リスクを孕む。県外国公立はコストはかかるが、教育の質と生涯賃金のリターンでそれを上回る投資となる。
+                            </p>
+                        </div>
+
+                        <!-- 3. Standard Trap (Gray) -->
+                        <div class="pl-1 border-l-2 border-slate-400 bg-slate-700/30">
+                            <h4 class="text-[7.5pt] font-bold text-slate-300 leading-none mb-0.5">▼ 一般私大ルートの罠</h4>
+                            <p class="text-[7pt] leading-[1.25] text-slate-300 text-justify">
+                                たとえ現役でも「③私大・下宿（灰色）」なら1,200万かかる。つまり妥協して県外私立に行く時点で、最強ルートとの<strong
+                                    class="text-white">差額850万円</strong>が家計に重くのしかかる。
+                            </p>
+                        </div>
+
+                        <!-- 4. Asset Loss (Red) -->
+                        <div class="pl-1 border-l-2 border-rose-500 bg-slate-700/30">
+                            <h4 class="text-[7.5pt] font-bold text-rose-400 leading-none mb-0.5">▼ 家一軒分の「資産消失」</h4>
+                            <p class="text-[7pt] leading-[1.25] text-slate-300 text-justify">
+                                「①最強」と「④最悪」の差額は<strong
+                                    class="text-rose-400 text-[8.5pt]">1,234万円</strong>。この巨額の資産格差は、実は「中3の冬」の頑張りでほぼ決定づけられる。今、公立合格圏外にいることは、将来の1,200万円を捨てているのと同義である。
+                            </p>
+                        </div>
+
+                        <!-- Conclusion -->
+                        <div
+                            class="bg-gradient-to-r from-yellow-700 to-amber-800 border border-yellow-500 p-1.5 rounded text-center shadow-lg mt-auto">
+                            <div class="text-[9pt] font-black text-white leading-tight">
+                                月数万円の授業料は、<span class="text-yellow-200 text-[11pt]">1,200万円</span>の損失を防ぐ<br>
+                                極めて安い「保険」です。
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
