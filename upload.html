@@ -1317,9 +1317,12 @@
             const toastMsg = document.getElementById('toastMsg');
             toast.className = 'toast visible ' + type;
             toastMsg.textContent = msg;
-            // Update icon
-            const icon = toast.querySelector('i');
-            icon.setAttribute('data-lucide', type === 'success' ? 'check-circle' : 'alert-circle');
+            // Replace icon: remove old svg/i, insert new i
+            const oldIcon = toast.querySelector('svg') || toast.querySelector('i');
+            if (oldIcon) oldIcon.remove();
+            const newIcon = document.createElement('i');
+            newIcon.setAttribute('data-lucide', type === 'success' ? 'check-circle' : 'alert-circle');
+            toast.insertBefore(newIcon, toastMsg);
             lucide.createIcons();
 
             setTimeout(() => {
