@@ -621,6 +621,13 @@
                     <i data-lucide="file-text" style="width:16px;height:16px;"></i>
                     PDF一覧
                 </a>
+                <a href="upload.html"
+                    style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;border:1px solid rgba(52,211,153,0.3);color:var(--accent-teal);font-size:13px;font-weight:600;text-decoration:none;transition:all 0.25s ease;background:rgba(52,211,153,0.06);"
+                    onmouseover="this.style.background='rgba(52,211,153,0.12)';this.style.borderColor='rgba(52,211,153,0.5)'"
+                    onmouseout="this.style.background='rgba(52,211,153,0.06)';this.style.borderColor='rgba(52,211,153,0.3)'">
+                    <i data-lucide="upload-cloud" style="width:16px;height:16px;"></i>
+                    管理画面
+                </a>
             </div>
         </div>
     </header>
@@ -998,7 +1005,7 @@
 
                 card.innerHTML = `
                     <div class="card-preview">
-                        <iframe src="flyers/${encodeURIComponent(flyer.file)}" loading="lazy" sandbox="allow-same-origin"></iframe>
+                        <iframe src="${flyer.isRemote ? flyer.driveUrl : 'flyers/' + encodeURIComponent(flyer.file)}" loading="lazy" sandbox="allow-same-origin"></iframe>
                         <div class="card-preview-overlay"></div>
                         <div class="card-orientation ${flyer.orientation === 'portrait' ? 'orientation-portrait' : 'orientation-landscape'}">
                             ${flyer.orientation === 'portrait' ? '縦型 A4' : '横型 A4'}
@@ -1039,7 +1046,7 @@
 
         // Modal
         function openPreview(flyer) {
-            const url = `flyers/${encodeURIComponent(flyer.file)}`;
+            const url = flyer.isRemote ? flyer.driveUrl : `flyers/${encodeURIComponent(flyer.file)}`;
             currentPreviewUrl = url;
             document.getElementById('modalTitle').textContent = flyer.title;
             document.getElementById('previewFrame').src = url;
@@ -1070,9 +1077,38 @@
             }
         });
 
+        // ===== GAS連携: 動的フライヤー読み込み =====
+        async function loadRemoteFlyers() {
+            const gasUrl = localStorage.getItem('flyerGasUrl') || 'https://script.google.com/macros/s/AKfycbxkuM4kfzMR99vMgCuBVtLZ90Az6yMG70b7els7nfDQr3C_Xhc9jyMZ_T-3B11WYGfY/exec';
+            if (!gasUrl) return;
+
+            try {
+                const response = await fetch(gasUrl + '?action=list');
+                const result = await response.json();
+
+                if (result.success && result.data && result.data.length > 0) {
+                    result.data.forEach(item => {
+                        flyers.push({
+                            file: item.file,
+                            title: item.title + ' 🌐',
+                            desc: item.desc,
+                            category: item.category || 'other',
+                            orientation: item.orientation || 'portrait',
+                            driveUrl: item.driveUrl,
+                            isRemote: true
+                        });
+                    });
+                    renderCards();
+                }
+            } catch (err) {
+                console.log('GAS連携: リモートフライヤーの読み込みをスキップ', err);
+            }
+        }
+
         // Init
         renderCards();
         lucide.createIcons();
+        loadRemoteFlyers();
     </script>
 </body>
 

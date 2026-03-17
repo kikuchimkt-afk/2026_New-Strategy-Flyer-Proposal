@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ファイル管理 | ECCベストワン藍住・北島中央</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2035;
+            --bg-card-hover: #1f2b45;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(99, 132, 255, 0.3);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #6384ff;
+            --accent-purple: #a78bfa;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --accent-amber: #fbbf24;
+            --accent-green: #34d399;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(99, 132, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 50%;
+            height: 50%;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 14, 26, 0.85);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-teal));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(52, 211, 153, 0.25);
+        }
+
+        .logo-icon i {
+            color: white;
+            width: 22px;
+            height: 22px;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .nav-link:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+            background: rgba(99, 132, 255, 0.08);
+        }
+
+        .nav-link i {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 32px 60px;
+        }
+
+        /* GAS URL Config */
+        .config-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .config-bar label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .config-bar label i {
+            width: 16px;
+            height: 16px;
+            color: var(--accent-teal);
+        }
+
+        .config-bar input {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: 'Inter', monospace;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .config-bar input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .config-bar .save-config-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        .config-bar .save-config-btn:hover {
+            box-shadow: 0 4px 20px rgba(99, 132, 255, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 32px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 4px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            width: 18px;
+            height: 18px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-secondary);
+        }
+
+        .tab-btn.active {
+            background: rgba(99, 132, 255, 0.12);
+            color: var(--accent-blue);
+            box-shadow: 0 2px 12px rgba(99, 132, 255, 0.15);
+        }
+
+        /* Tab Panels */
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Upload Form */
+        .upload-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            width: 22px;
+            height: 22px;
+            color: var(--accent-blue);
+        }
+
+        .section-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        /* File Drop Zone */
+        .file-drop-zone {
+            border: 2px dashed var(--border-subtle);
+            border-radius: 14px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(99, 132, 255, 0.02);
+        }
+
+        .file-drop-zone:hover,
+        .file-drop-zone.drag-over {
+            border-color: var(--accent-blue);
+            background: rgba(99, 132, 255, 0.06);
+        }
+
+        .file-drop-zone i {
+            width: 40px;
+            height: 40px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .file-drop-zone p {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .file-drop-zone .hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.6;
+            margin-top: 6px;
+        }
+
+        .file-drop-zone.has-file {
+            border-color: var(--accent-green);
+            background: rgba(52, 211, 153, 0.06);
+        }
+
+        .file-drop-zone.has-file i {
+            color: var(--accent-green);
+        }
+
+        .file-drop-zone.has-file p {
+            color: var(--accent-green);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            margin-top: 20px;
+            padding: 14px 40px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            box-shadow: 0 6px 30px rgba(99, 132, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .submit-btn i {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Registered Files List */
+        .registered-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .registered-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .registered-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .registered-item:hover {
+            border-color: var(--border-hover);
+            background: rgba(26, 32, 53, 0.8);
+        }
+
+        .registered-item .item-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .registered-item .item-icon.html-icon {
+            background: rgba(45, 212, 191, 0.12);
+            color: var(--accent-teal);
+        }
+
+        .registered-item .item-icon.pdf-icon {
+            background: rgba(251, 113, 133, 0.12);
+            color: var(--accent-rose);
+        }
+
+        .registered-item .item-icon i {
+            width: 18px;
+            height: 18px;
+        }
+
+        .registered-item .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .registered-item .item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .registered-item .item-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .registered-item .item-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .action-btn i {
+            width: 12px;
+            height: 12px;
+        }
+
+        .action-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .action-btn.delete-btn:hover {
+            border-color: rgba(251, 113, 133, 0.4);
+            color: var(--accent-rose);
+            background: rgba(251, 113, 133, 0.08);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .empty-state i {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 12px;
+            opacity: 0.4;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            background: rgba(52, 211, 153, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: var(--accent-green);
+        }
+
+        .toast.error {
+            background: rgba(251, 113, 133, 0.15);
+            border: 1px solid rgba(251, 113, 133, 0.3);
+            color: var(--accent-rose);
+        }
+
+        .toast.visible {
+            display: flex;
+        }
+
+        .toast i {
+            width: 18px;
+            height: 18px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(10, 14, 26, 0.9);
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-left {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-left strong {
+            color: var(--text-secondary);
+        }
+
+        .footer-right {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px 16px 40px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .config-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .config-bar input {
+                min-width: auto;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .registered-item {
+                flex-wrap: wrap;
+            }
+
+            .registered-item .item-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="upload-cloud"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>ファイル管理</h1>
+                    <p>フライヤー＆PDF アップロード管理</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i data-lucide="layout-grid"></i>
+                    HTMLフライヤー一覧
+                </a>
+                <a href="pdfs.html" class="nav-link">
+                    <i data-lucide="file-text"></i>
+                    PDF一覧
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- GAS URL Config -->
+        <div class="config-bar">
+            <label>
+                <i data-lucide="link"></i>
+                GAS Web App URL
+            </label>
+            <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            <button class="save-config-btn" onclick="saveGasUrl()">
+                保存
+            </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="html" id="tabHtml">
+                <i data-lucide="code"></i>
+                HTMLアップロード
+            </button>
+            <button class="tab-btn" data-tab="pdf" id="tabPdf">
+                <i data-lucide="file-text"></i>
+                PDFアップロード
+            </button>
+            <button class="tab-btn" data-tab="manage" id="tabManage">
+                <i data-lucide="settings"></i>
+                登録済み管理
+            </button>
+        </div>
+
+        <!-- HTML Upload Panel -->
+        <div class="tab-panel active" id="panel-html">
+            <div class="upload-section">
+                <h2 class="section-title">
+                    <i data-lucide="code"></i>
+                    HTMLフライヤーをアップロード
+                </h2>
+                <p class="section-desc">HTMLフライヤーファイルとメタ情報を登録します。登録後、一覧ページに自動反映されます。</p>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>ファイル選択</label>
+                        <div class="file-drop-zone" id="htmlDropZone">
+                            <i data-lucide="upload-cloud"></i>
+                            <p>クリックまたはドラッグ＆ドロップでHTMLファイルを選択</p>
+                            <p class="hint">.html ファイルのみ</p>
+                        </div>
+                        <input type="file" id="htmlFileInput" accept=".html" hidden>
+                    </div>
+                    <div class="form-group">
+                        <label>タイトル</label>
+                        <input type="text" id="htmlTitle" placeholder="例: 基礎学力テスト対策 新版">
+                    </div>
+                    <div class="form-group">
+                        <label>カテゴリ</label>
+                        <select id="htmlCategory">
+                            <option value="kisogaku">基礎学力テスト対策</option>
+                            <option value="cost">大学進学資金分析</option>
+                            <option value="design">デザインバリエーション</option>
+                            <option value="other">その他</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>説明文</label>
+                        <textarea id="htmlDesc" placeholder="例: 基礎学力テスト300点突破戦略の新バージョン。"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>向き</label>
+                        <select id="htmlOrientation">
+                            <option value="portrait">縦型 A4</option>
+                            <option value="landscape">横型 A4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="submit-btn" id="htmlSubmitBtn" onclick="uploadHtml()" disabled>
+                    <i data-lucide="upload"></i>
+                    HTMLフライヤーを登録
+                </button>
+            </div>
+        </div>
+
+        <!-- PDF Upload Panel -->
+        <div class="tab-panel" id="panel-pdf">
+            <div class="upload-section">
+                <h2 class="section-title">
+                    <i data-lucide="file-text"></i>
+                    PDFファイルをアップロード
+                </h2>
+                <p class="section-desc">PDFファイルとメタ情報を登録します。登録後、PDF一覧ページに自動反映されます。</p>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>ファイル選択</label>
+                        <div class="file-drop-zone" id="pdfDropZone">
+                            <i data-lucide="upload-cloud"></i>
+                            <p>クリックまたはドラッグ＆ドロップでPDFファイルを選択</p>
+                            <p class="hint">.pdf ファイルのみ</p>
+                        </div>
+                        <input type="file" id="pdfFileInput" accept=".pdf" hidden>
+                    </div>
+                    <div class="form-group">
+                        <label>タイトル</label>
+                        <input type="text" id="pdfTitle" placeholder="例: 基礎学力テスト対策フライヤー">
+                    </div>
+                    <div class="form-group">
+                        <label>向き</label>
+                        <select id="pdfOrientation">
+                            <option value="portrait">縦型 A4</option>
+                            <option value="landscape">横型 A4</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>説明文</label>
+                        <textarea id="pdfDesc" placeholder="例: 基礎学力テスト対策の完成版PDF。"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>関連HTMLファイル名 (任意)</label>
+                        <input type="text" id="pdfHtmlFile" placeholder="例: flyer.html">
+                    </div>
+                </div>
+
+                <button class="submit-btn" id="pdfSubmitBtn" onclick="uploadPdf()" disabled>
+                    <i data-lucide="upload"></i>
+                    PDFを登録
+                </button>
+            </div>
+        </div>
+
+        <!-- Manage Panel -->
+        <div class="tab-panel" id="panel-manage">
+            <div class="registered-section">
+                <h2 class="section-title">
+                    <i data-lucide="database"></i>
+                    登録済みHTMLフライヤー
+                </h2>
+                <p class="section-desc">GAS経由で登録されたHTMLフライヤーの一覧です。</p>
+                <div class="registered-list" id="htmlList">
+                    <div class="empty-state">
+                        <i data-lucide="inbox"></i>
+                        <p>読み込み中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="registered-section" style="margin-top: 24px;">
+                <h2 class="section-title">
+                    <i data-lucide="file-text"></i>
+                    登録済みPDFファイル
+                </h2>
+                <p class="section-desc">GAS経由で登録されたPDFファイルの一覧です。</p>
+                <div class="registered-list" id="pdfList">
+                    <div class="empty-state">
+                        <i data-lucide="inbox"></i>
+                        <p>読み込み中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="submit-btn" style="margin-top: 20px; background: linear-gradient(135deg, var(--accent-teal), var(--accent-green));" onclick="loadRegisteredFiles()">
+                <i data-lucide="refresh-cw"></i>
+                一覧を更新
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle"></i>
+        <span id="toastMsg">操作が完了しました</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <strong>ECCベストワン藍住・北島中央</strong><br>
+                〒771-1252 徳島県板野郡藍住町矢上字北分82-1 テナント新居No.4
+            </div>
+            <div class="footer-right">
+                TEL: 088-692-5483<br>
+                © ECCベストワン藍住・北島中央
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== State =====
+        let selectedHtmlFile = null;
+        let selectedPdfFile = null;
+
+        // ===== GAS URL Management =====
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxkuM4kfzMR99vMgCuBVtLZ90Az6yMG70b7els7nfDQr3C_Xhc9jyMZ_T-3B11WYGfY/exec';
+
+        function getGasUrl() {
+            return localStorage.getItem('flyerGasUrl') || DEFAULT_GAS_URL;
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById('gasUrl').value.trim();
+            if (!url) {
+                showToast('URLを入力してください', 'error');
+                return;
+            }
+            localStorage.setItem('flyerGasUrl', url);
+            showToast('GAS URLを保存しました', 'success');
+        }
+
+        // ===== Tab Navigation =====
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+
+                if (btn.dataset.tab === 'manage') {
+                    loadRegisteredFiles();
+                }
+            });
+        });
+
+        // ===== File Drop Zone - HTML =====
+        const htmlDropZone = document.getElementById('htmlDropZone');
+        const htmlFileInput = document.getElementById('htmlFileInput');
+
+        htmlDropZone.addEventListener('click', () => htmlFileInput.click());
+        htmlDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            htmlDropZone.classList.add('drag-over');
+        });
+        htmlDropZone.addEventListener('dragleave', () => htmlDropZone.classList.remove('drag-over'));
+        htmlDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            htmlDropZone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file && file.name.endsWith('.html')) {
+                handleHtmlFile(file);
+            } else {
+                showToast('HTMLファイルを選択してください', 'error');
+            }
+        });
+
+        htmlFileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) handleHtmlFile(e.target.files[0]);
+        });
+
+        function handleHtmlFile(file) {
+            selectedHtmlFile = file;
+            htmlDropZone.classList.add('has-file');
+            htmlDropZone.querySelector('p:first-of-type').textContent = '✓ ' + file.name + ' (' + formatFileSize(file.size) + ')';
+            document.getElementById('htmlSubmitBtn').disabled = false;
+            // Auto-fill title from filename
+            if (!document.getElementById('htmlTitle').value) {
+                document.getElementById('htmlTitle').value = file.name.replace('.html', '').replace(/_/g, ' ');
+            }
+        }
+
+        // ===== File Drop Zone - PDF =====
+        const pdfDropZone = document.getElementById('pdfDropZone');
+        const pdfFileInput = document.getElementById('pdfFileInput');
+
+        pdfDropZone.addEventListener('click', () => pdfFileInput.click());
+        pdfDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            pdfDropZone.classList.add('drag-over');
+        });
+        pdfDropZone.addEventListener('dragleave', () => pdfDropZone.classList.remove('drag-over'));
+        pdfDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            pdfDropZone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file && file.name.endsWith('.pdf')) {
+                handlePdfFile(file);
+            } else {
+                showToast('PDFファイルを選択してください', 'error');
+            }
+        });
+
+        pdfFileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) handlePdfFile(e.target.files[0]);
+        });
+
+        function handlePdfFile(file) {
+            selectedPdfFile = file;
+            pdfDropZone.classList.add('has-file');
+            pdfDropZone.querySelector('p:first-of-type').textContent = '✓ ' + file.name + ' (' + formatFileSize(file.size) + ')';
+            document.getElementById('pdfSubmitBtn').disabled = false;
+            if (!document.getElementById('pdfTitle').value) {
+                document.getElementById('pdfTitle').value = file.name.replace('.pdf', '').replace(/_/g, ' ');
+            }
+        }
+
+        // ===== File Upload - HTML =====
+        async function uploadHtml() {
+            const gasUrl = getGasUrl();
+            if (!gasUrl) {
+                showToast('GAS Web App URLを設定してください', 'error');
+                return;
+            }
+
+            if (!selectedHtmlFile) {
+                showToast('HTMLファイルを選択してください', 'error');
+                return;
+            }
+
+            const title = document.getElementById('htmlTitle').value.trim();
+            if (!title) {
+                showToast('タイトルを入力してください', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('htmlSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> アップロード中...';
+
+            try {
+                const fileData = await fileToBase64(selectedHtmlFile);
+                const payload = {
+                    action: 'uploadHtml',
+                    fileName: selectedHtmlFile.name,
+                    fileData: fileData,
+                    title: title,
+                    desc: document.getElementById('htmlDesc').value.trim(),
+                    category: document.getElementById('htmlCategory').value,
+                    orientation: document.getElementById('htmlOrientation').value
+                };
+
+                const response = await fetch(gasUrl, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast(result.message || 'HTMLフライヤーを登録しました', 'success');
+                    resetHtmlForm();
+                } else {
+                    showToast('エラー: ' + (result.error || '不明なエラー'), 'error');
+                }
+            } catch (err) {
+                showToast('通信エラー: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="upload"></i> HTMLフライヤーを登録';
+                lucide.createIcons();
+            }
+        }
+
+        // ===== File Upload - PDF =====
+        async function uploadPdf() {
+            const gasUrl = getGasUrl();
+            if (!gasUrl) {
+                showToast('GAS Web App URLを設定してください', 'error');
+                return;
+            }
+
+            if (!selectedPdfFile) {
+                showToast('PDFファイルを選択してください', 'error');
+                return;
+            }
+
+            const title = document.getElementById('pdfTitle').value.trim();
+            if (!title) {
+                showToast('タイトルを入力してください', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('pdfSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> アップロード中...';
+
+            try {
+                const fileData = await fileToBase64(selectedPdfFile);
+                const payload = {
+                    action: 'uploadPdf',
+                    fileName: selectedPdfFile.name,
+                    fileData: fileData,
+                    title: title,
+                    desc: document.getElementById('pdfDesc').value.trim(),
+                    size: formatFileSize(selectedPdfFile.size),
+                    orientation: document.getElementById('pdfOrientation').value,
+                    htmlFile: document.getElementById('pdfHtmlFile').value.trim()
+                };
+
+                const response = await fetch(gasUrl, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast(result.message || 'PDFを登録しました', 'success');
+                    resetPdfForm();
+                } else {
+                    showToast('エラー: ' + (result.error || '不明なエラー'), 'error');
+                }
+            } catch (err) {
+                showToast('通信エラー: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="upload"></i> PDFを登録';
+                lucide.createIcons();
+            }
+        }
+
+        // ===== Load Registered Files =====
+        async function loadRegisteredFiles() {
+            const gasUrl = getGasUrl();
+            if (!gasUrl) {
+                document.getElementById('htmlList').innerHTML =
+                    '<div class="empty-state"><i data-lucide="alert-circle"></i><p>GAS URLが設定されていません</p></div>';
+                document.getElementById('pdfList').innerHTML =
+                    '<div class="empty-state"><i data-lucide="alert-circle"></i><p>GAS URLが設定されていません</p></div>';
+                lucide.createIcons();
+                return;
+            }
+
+            try {
+                const response = await fetch(gasUrl + '?action=listAll');
+                const result = await response.json();
+
+                if (result.success) {
+                    renderHtmlList(result.data.htmlFlyers || []);
+                    renderPdfList(result.data.pdfs || []);
+                } else {
+                    showToast('データ取得エラー: ' + result.error, 'error');
+                }
+            } catch (err) {
+                showToast('通信エラー: ' + err.message, 'error');
+                document.getElementById('htmlList').innerHTML =
+                    '<div class="empty-state"><i data-lucide="wifi-off"></i><p>通信エラーが発生しました</p></div>';
+                document.getElementById('pdfList').innerHTML =
+                    '<div class="empty-state"><i data-lucide="wifi-off"></i><p>通信エラーが発生しました</p></div>';
+            }
+            lucide.createIcons();
+        }
+
+        function renderHtmlList(items) {
+            const container = document.getElementById('htmlList');
+            if (items.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i data-lucide="inbox"></i><p>登録済みHTMLフライヤーはありません</p></div>';
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="registered-item">
+                    <div class="item-icon html-icon"><i data-lucide="code"></i></div>
+                    <div class="item-info">
+                        <div class="item-title">${escapeHtml(item.title)}</div>
+                        <div class="item-meta">${escapeHtml(item.file)} · ${item.category} · ${item.orientation === 'portrait' ? '縦型' : '横型'} · ${item.createdAt ? new Date(item.createdAt).toLocaleDateString('ja-JP') : ''}</div>
+                    </div>
+                    <div class="item-actions">
+                        <a href="${item.driveUrl}" target="_blank" class="action-btn">
+                            <i data-lucide="external-link"></i> 開く
+                        </a>
+                        <button class="action-btn delete-btn" onclick="deleteEntry('deleteHtml', '${item.id}')">
+                            <i data-lucide="trash-2"></i> 削除
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderPdfList(items) {
+            const container = document.getElementById('pdfList');
+            if (items.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i data-lucide="inbox"></i><p>登録済みPDFファイルはありません</p></div>';
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="registered-item">
+                    <div class="item-icon pdf-icon"><i data-lucide="file-text"></i></div>
+                    <div class="item-info">
+                        <div class="item-title">${escapeHtml(item.title)}</div>
+                        <div class="item-meta">${escapeHtml(item.file)} · ${item.size || ''} · ${item.orientation === 'portrait' ? '縦型' : '横型'} · ${item.createdAt ? new Date(item.createdAt).toLocaleDateString('ja-JP') : ''}</div>
+                    </div>
+                    <div class="item-actions">
+                        <a href="${item.driveUrl}" target="_blank" class="action-btn">
+                            <i data-lucide="external-link"></i> 開く
+                        </a>
+                        <button class="action-btn delete-btn" onclick="deleteEntry('deletePdf', '${item.id}')">
+                            <i data-lucide="trash-2"></i> 削除
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ===== Delete Entry =====
+        async function deleteEntry(action, id) {
+            if (!confirm('この項目を削除しますか？Google Drive上のファイルも削除されます。')) return;
+
+            const gasUrl = getGasUrl();
+            if (!gasUrl) {
+                showToast('GAS URLが設定されていません', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(gasUrl, {
+                    method: 'POST',
+                    body: JSON.stringify({ action, id })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast('削除しました', 'success');
+                    loadRegisteredFiles();
+                } else {
+                    showToast('削除エラー: ' + result.error, 'error');
+                }
+            } catch (err) {
+                showToast('通信エラー: ' + err.message, 'error');
+            }
+        }
+
+        // ===== Helpers =====
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function resetHtmlForm() {
+            selectedHtmlFile = null;
+            document.getElementById('htmlFileInput').value = '';
+            document.getElementById('htmlTitle').value = '';
+            document.getElementById('htmlDesc').value = '';
+            document.getElementById('htmlCategory').value = 'kisogaku';
+            document.getElementById('htmlOrientation').value = 'portrait';
+            document.getElementById('htmlSubmitBtn').disabled = true;
+            const dz = document.getElementById('htmlDropZone');
+            dz.classList.remove('has-file');
+            dz.querySelector('p:first-of-type').textContent = 'クリックまたはドラッグ＆ドロップでHTMLファイルを選択';
+        }
+
+        function resetPdfForm() {
+            selectedPdfFile = null;
+            document.getElementById('pdfFileInput').value = '';
+            document.getElementById('pdfTitle').value = '';
+            document.getElementById('pdfDesc').value = '';
+            document.getElementById('pdfOrientation').value = 'portrait';
+            document.getElementById('pdfHtmlFile').value = '';
+            document.getElementById('pdfSubmitBtn').disabled = true;
+            const dz = document.getElementById('pdfDropZone');
+            dz.classList.remove('has-file');
+            dz.querySelector('p:first-of-type').textContent = 'クリックまたはドラッグ＆ドロップでPDFファイルを選択';
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toast.className = 'toast visible ' + type;
+            toastMsg.textContent = msg;
+            // Update icon
+            const icon = toast.querySelector('i');
+            icon.setAttribute('data-lucide', type === 'success' ? 'check-circle' : 'alert-circle');
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 4000);
+        }
+
+        // ===== Init =====
+        document.getElementById('gasUrl').value = getGasUrl();
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

@@ -470,6 +470,10 @@
                 <i data-lucide="layout-grid"></i>
                 HTMLフライヤー一覧へ
             </a>
+            <a href="upload.html" class="nav-link" style="border-color:rgba(52,211,153,0.3);color:var(--accent-teal);background:rgba(52,211,153,0.06);">
+                <i data-lucide="upload-cloud"></i>
+                管理画面
+            </a>
         </div>
     </header>
 
@@ -736,6 +740,73 @@
 
     <script>
         lucide.createIcons();
+
+        // ===== GAS連携: 動的PDF読み込み =====
+        async function loadRemotePdfs() {
+            const gasUrl = localStorage.getItem('flyerGasUrl') || 'https://script.google.com/macros/s/AKfycbxkuM4kfzMR99vMgCuBVtLZ90Az6yMG70b7els7nfDQr3C_Xhc9jyMZ_T-3B11WYGfY/exec';
+            if (!gasUrl) return;
+
+            try {
+                const response = await fetch(gasUrl + '?action=listPdfs');
+                const result = await response.json();
+
+                if (result.success && result.data && result.data.length > 0) {
+                    const grid = document.querySelector('.pdf-grid');
+
+                    result.data.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = 'pdf-card';
+                        card.style.animationDelay = '0.1s';
+
+                        const htmlPreviewSrc = item.htmlFile
+                            ? `flyers/${encodeURIComponent(item.htmlFile)}`
+                            : item.driveUrl;
+
+                        card.innerHTML = `
+                            <div class="card-preview">
+                                <iframe src="${htmlPreviewSrc}" loading="lazy" sandbox="allow-same-origin"></iframe>
+                                <div class="card-preview-overlay"></div>
+                                <span class="card-pdf-badge">PDF 🌐</span>
+                                <span class="card-orientation ${item.orientation === 'portrait' ? 'orientation-portrait' : 'orientation-landscape'}">
+                                    ${item.orientation === 'portrait' ? '縦型 A4' : '横型 A4'}
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-title">${escapeHtml(item.title)}</div>
+                                <div class="card-desc">${escapeHtml(item.desc)}</div>
+                                <span class="card-size">${escapeHtml(item.size) || ''}</span>
+                                <div class="card-links">
+                                    <a href="${item.driveUrl}" target="_blank" class="link-btn link-pdf">
+                                        <i data-lucide="file-text"></i> PDFを開く
+                                    </a>
+                                    ${item.htmlFile ? `<a href="flyers/${encodeURIComponent(item.htmlFile)}" target="_blank" class="link-btn link-html"><i data-lucide="code"></i> HTML元ファイル</a>` : ''}
+                                </div>
+                            </div>
+                        `;
+
+                        grid.appendChild(card);
+                    });
+
+                    // Update count
+                    const countEl = document.querySelector('.pdf-count');
+                    const totalCards = grid.querySelectorAll('.pdf-card').length;
+                    countEl.innerHTML = `<i data-lucide="file-text" style="width:14px;height:14px;"></i> ${totalCards} ドキュメント`;
+
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.log('GAS連携: リモートPDFの読み込みをスキップ', err);
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        loadRemotePdfs();
     </script>
 </body>
 
