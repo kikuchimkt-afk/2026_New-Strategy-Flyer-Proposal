@@ -1115,6 +1115,29 @@
         setupThumbZone('htmlThumbDropZone', 'htmlThumbInput', 'html');
         setupThumbZone('pdfThumbDropZone', 'pdfThumbInput', 'pdf');
 
+        // ===== クリップボード貼り付け (Ctrl+V) 対応 =====
+        document.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    e.preventDefault();
+                    const file = items[i].getAsFile();
+                    // アクティブなタブに応じてサムネイルを設定
+                    const activeTab = document.querySelector('.tab-btn.active');
+                    if (activeTab && activeTab.dataset.tab === 'pdf') {
+                        handleThumbFile(file, document.getElementById('pdfThumbDropZone'), 'pdf');
+                        showToast('スクリーンショットを貼り付けました', 'success');
+                    } else if (activeTab && activeTab.dataset.tab === 'html') {
+                        handleThumbFile(file, document.getElementById('htmlThumbDropZone'), 'html');
+                        showToast('スクリーンショットを貼り付けました', 'success');
+                    }
+                    break;
+                }
+            }
+        });
+
         // ===== File Upload - HTML =====
         async function uploadHtml() {
             const gasUrl = getGasUrl();
