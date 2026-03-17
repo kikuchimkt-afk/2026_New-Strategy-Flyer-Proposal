@@ -374,6 +374,20 @@
             background: rgba(99, 132, 255, 0.02);
         }
 
+        .file-drop-zone.small {
+            padding: 20px;
+        }
+
+        .file-drop-zone.small i {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 6px;
+        }
+
+        .file-drop-zone.small p {
+            font-size: 12px;
+        }
+
         .file-drop-zone:hover,
         .file-drop-zone.drag-over {
             border-color: var(--accent-blue);
@@ -411,6 +425,14 @@
 
         .file-drop-zone.has-file p {
             color: var(--accent-green);
+        }
+
+        .thumb-preview {
+            max-width: 120px;
+            max-height: 80px;
+            border-radius: 6px;
+            margin-top: 8px;
+            border: 1px solid var(--border-subtle);
         }
 
         /* Submit Button */
@@ -811,6 +833,15 @@
                             <option value="landscape">横型 A4</option>
                         </select>
                     </div>
+                    <div class="form-group">
+                        <label>サムネイル画像（任意）</label>
+                        <div class="file-drop-zone small" id="htmlThumbDropZone">
+                            <i data-lucide="image"></i>
+                            <p>サムネイル画像を選択</p>
+                            <p class="hint">PNG / JPG</p>
+                        </div>
+                        <input type="file" id="htmlThumbInput" accept="image/png,image/jpeg" hidden>
+                    </div>
                 </div>
 
                 <button class="submit-btn" id="htmlSubmitBtn" onclick="uploadHtml()" disabled>
@@ -857,6 +888,15 @@
                     <div class="form-group">
                         <label>関連HTMLファイル名 (任意)</label>
                         <input type="text" id="pdfHtmlFile" placeholder="例: flyer.html">
+                    </div>
+                    <div class="form-group">
+                        <label>サムネイル画像（任意）</label>
+                        <div class="file-drop-zone small" id="pdfThumbDropZone">
+                            <i data-lucide="image"></i>
+                            <p>サムネイル画像を選択</p>
+                            <p class="hint">PNG / JPG</p>
+                        </div>
+                        <input type="file" id="pdfThumbInput" accept="image/png,image/jpeg" hidden>
                     </div>
                 </div>
 
@@ -928,6 +968,8 @@
         // ===== State =====
         let selectedHtmlFile = null;
         let selectedPdfFile = null;
+        let selectedHtmlThumb = null;
+        let selectedPdfThumb = null;
 
         // ===== GAS URL Management =====
         const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxkuM4kfzMR99vMgCuBVtLZ90Az6yMG70b7els7nfDQr3C_Xhc9jyMZ_T-3B11WYGfY/exec';
@@ -1031,6 +1073,48 @@
             }
         }
 
+        // ===== Thumbnail Drop Zones =====
+        function setupThumbZone(zoneId, inputId, type) {
+            const zone = document.getElementById(zoneId);
+            const input = document.getElementById(inputId);
+            zone.addEventListener('click', () => input.click());
+            zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+            zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    handleThumbFile(file, zone, type);
+                } else {
+                    showToast('画像ファイルを選択してください', 'error');
+                }
+            });
+            input.addEventListener('change', (e) => {
+                if (e.target.files[0]) handleThumbFile(e.target.files[0], zone, type);
+            });
+        }
+
+        function handleThumbFile(file, zone, type) {
+            if (type === 'html') selectedHtmlThumb = file;
+            else selectedPdfThumb = file;
+            zone.classList.add('has-file');
+            zone.innerHTML = '<i data-lucide="check-circle"></i><p>✓ ' + file.name + '</p>';
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = 'thumb-preview';
+                zone.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+            lucide.createIcons();
+        }
+
+        setupThumbZone('htmlThumbDropZone', 'htmlThumbInput', 'html');
+        setupThumbZone('pdfThumbDropZone', 'pdfThumbInput', 'pdf');
+
         // ===== File Upload - HTML =====
         async function uploadHtml() {
             const gasUrl = getGasUrl();
@@ -1065,6 +1149,12 @@
                     category: document.getElementById('htmlCategory').value,
                     orientation: document.getElementById('htmlOrientation').value
                 };
+
+                // サムネイルがあれば追加
+                if (selectedHtmlThumb) {
+                    payload.thumbnailData = await fileToBase64(selectedHtmlThumb);
+                    payload.thumbnailName = selectedHtmlThumb.name;
+                }
 
                 const response = await fetch(gasUrl, {
                     method: 'POST',
@@ -1122,6 +1212,12 @@
                     orientation: document.getElementById('pdfOrientation').value,
                     htmlFile: document.getElementById('pdfHtmlFile').value.trim()
                 };
+
+                // サムネイルがあれば追加
+                if (selectedPdfThumb) {
+                    payload.thumbnailData = await fileToBase64(selectedPdfThumb);
+                    payload.thumbnailName = selectedPdfThumb.name;
+                }
 
                 const response = await fetch(gasUrl, {
                     method: 'POST',

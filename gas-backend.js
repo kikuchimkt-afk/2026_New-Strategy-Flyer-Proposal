@@ -21,6 +21,22 @@ const SHEET_ID = '16zmuCtQReiZ5-EXO6rqQBpfyvt75rMDBV7awmIXskM8';          // Goo
 const SHEET_HTML = 'HTMLFlyers';                    // HTMLフライヤー用シート名
 const SHEET_PDF = 'PDFs';                          // PDF用シート名
 
+// ===== シート取得（なければ自動作成） =====
+function getOrCreateSheet(sheetName) {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    // ヘッダーを自動追加
+    if (sheetName === SHEET_HTML) {
+      sheet.appendRow(['id', 'file', 'title', 'desc', 'category', 'orientation', 'driveUrl', 'thumbnailUrl', 'createdAt']);
+    } else if (sheetName === SHEET_PDF) {
+      sheet.appendRow(['id', 'file', 'title', 'desc', 'size', 'orientation', 'htmlFile', 'driveUrl', 'thumbnailUrl', 'createdAt']);
+    }
+  }
+  return sheet;
+}
+
 // ===== CORS対応ヘルパー =====
 function createJsonOutput(data) {
   return ContentService
@@ -77,7 +93,7 @@ function doPost(e) {
 
 // ===== HTMLフライヤー取得 =====
 function getHtmlFlyers() {
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_HTML);
+  const sheet = getOrCreateSheet(SHEET_HTML);
   const data = sheet.getDataRange().getValues();
   if (data.length <= 1) return []; // ヘッダーのみ
 
@@ -93,7 +109,8 @@ function getHtmlFlyers() {
       category: row[4],
       orientation: row[5],
       driveUrl: row[6],
-      createdAt: row[7]
+      thumbnailUrl: row[7],
+      createdAt: row[8]
     });
   }
   return flyers;
@@ -101,7 +118,7 @@ function getHtmlFlyers() {
 
 // ===== PDF取得 =====
 function getPdfFiles() {
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_PDF);
+  const sheet = getOrCreateSheet(SHEET_PDF);
   const data = sheet.getDataRange().getValues();
   if (data.length <= 1) return [];
 
@@ -118,7 +135,8 @@ function getPdfFiles() {
       orientation: row[5],
       htmlFile: row[6],
       driveUrl: row[7],
-      createdAt: row[8]
+      thumbnailUrl: row[8],
+      createdAt: row[9]
     });
   }
   return pdfs;
@@ -126,7 +144,7 @@ function getPdfFiles() {
 
 // ===== HTMLフライヤーアップロード =====
 function uploadHtmlFlyer(params) {
-  const { fileName, fileData, title, desc, category, orientation } = params;
+  const { fileName, fileData, title, desc, category, orientation, thumbnailData, thumbnailName } = params;
 
   // Base64デコードしてDriveに保存
   const blob = Utilities.newBlob(
@@ -138,15 +156,27 @@ function uploadHtmlFlyer(params) {
   const file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
 
-  // Google DriveのダイレクトリンクURL
   const fileId = file.getId();
   const driveUrl = 'https://drive.google.com/uc?export=view&id=' + fileId;
 
+  // サムネイル画像をアップロード
+  let thumbnailUrl = '';
+  if (thumbnailData) {
+    const thumbBlob = Utilities.newBlob(
+      Utilities.base64Decode(thumbnailData),
+      'image/png',
+      'thumb_' + (thumbnailName || fileName + '.png')
+    );
+    const thumbFile = folder.createFile(thumbBlob);
+    thumbFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    thumbnailUrl = 'https://lh3.googleusercontent.com/d/' + thumbFile.getId();
+  }
+
   // シートに記録
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_HTML);
+  const sheet = getOrCreateSheet(SHEET_HTML);
   const id = Utilities.getUuid();
   const now = new Date().toISOString();
-  sheet.appendRow([id, fileName, title, desc, category, orientation, driveUrl, now]);
+  sheet.appendRow([id, fileName, title, desc, category, orientation, driveUrl, thumbnailUrl, now]);
 
   return {
     success: true,
@@ -158,7 +188,7 @@ function uploadHtmlFlyer(params) {
 
 // ===== PDFアップロード =====
 function uploadPdfFile(params) {
-  const { fileName, fileData, title, desc, size, orientation, htmlFile } = params;
+  const { fileName, fileData, title, desc, size, orientation, htmlFile, thumbnailData, thumbnailName } = params;
 
   const blob = Utilities.newBlob(
     Utilities.base64Decode(fileData),
@@ -172,10 +202,23 @@ function uploadPdfFile(params) {
   const fileId = file.getId();
   const driveUrl = 'https://drive.google.com/uc?export=view&id=' + fileId;
 
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_PDF);
+  // サムネイル画像をアップロード
+  let thumbnailUrl = '';
+  if (thumbnailData) {
+    const thumbBlob = Utilities.newBlob(
+      Utilities.base64Decode(thumbnailData),
+      'image/png',
+      'thumb_' + (thumbnailName || fileName + '.png')
+    );
+    const thumbFile = folder.createFile(thumbBlob);
+    thumbFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    thumbnailUrl = 'https://lh3.googleusercontent.com/d/' + thumbFile.getId();
+  }
+
+  const sheet = getOrCreateSheet(SHEET_PDF);
   const id = Utilities.getUuid();
   const now = new Date().toISOString();
-  sheet.appendRow([id, fileName, title, desc, size, orientation, htmlFile, driveUrl, now]);
+  sheet.appendRow([id, fileName, title, desc, size, orientation, htmlFile, driveUrl, thumbnailUrl, now]);
 
   return {
     success: true,
@@ -187,7 +230,7 @@ function uploadPdfFile(params) {
 
 // ===== HTMLフライヤー削除 =====
 function deleteHtmlFlyer(id) {
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_HTML);
+  const sheet = getOrCreateSheet(SHEET_HTML);
   const data = sheet.getDataRange().getValues();
 
   for (let i = 1; i < data.length; i++) {
@@ -211,7 +254,7 @@ function deleteHtmlFlyer(id) {
 
 // ===== PDF削除 =====
 function deletePdfFile(id) {
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_PDF);
+  const sheet = getOrCreateSheet(SHEET_PDF);
   const data = sheet.getDataRange().getValues();
 
   for (let i = 1; i < data.length; i++) {
